@@ -444,6 +444,13 @@ body.mines #toast{background:#d9a441;color:#14110a}
 .tdd .pg .pill:disabled{opacity:.4;cursor:not-allowed}
 .tdd .cnt{background:linear-gradient(90deg,#c7d2fe,#e9d5ff);color:#4338ca}
 .tdd .lg i{border-radius:50%}
+/* ---- phone / APK: menu can be hidden with the ☰ button ---- */
+#mnu{display:none}
+@media (max-width:720px){
+  body.in #mnu{display:block;position:fixed;top:8px;right:10px;z-index:9;width:44px;height:44px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:24px;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:pointer}
+  body.in.mhide aside{display:none}
+  body.in main{padding-top:60px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 </head>
@@ -455,9 +462,9 @@ body.mines #toast{background:#d9a441;color:#14110a}
     IoT Solution
   </div>
   <div class="lcard">
-    <h2>Welcome back</h2><div class="sub">Sign in to open your IoT Bill / IoT Mines software.</div>
-    <div class="f"><label for="lu">User ID</label><input id="lu" autocomplete="username" placeholder="Enter your user ID" onkeydown="if(event.key==='Enter')$('#lp').focus()"></div>
-    <div class="f"><label for="lp">Password</label>
+    <h2 id="lt">Welcome back</h2><div class="sub" id="ls">Sign in to open your IoT Bill / IoT Mines software.</div>
+    <div class="f" id="lf"><label for="lu">User ID</label><input id="lu" autocomplete="username" placeholder="Enter your user ID" onkeydown="if(event.key==='Enter')$('#lp').focus()"></div>
+    <div class="f"><label for="lp" id="lpl">Password</label>
       <div class="pwbox"><input id="lp" type="password" autocomplete="current-password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')login()">
       <button type="button" id="lshow" aria-label="Show password" onclick="const p=$('#lp'),h=p.type==='password';p.type=h?'text':'password';this.textContent=h?'Hide':'Show';this.setAttribute('aria-label',h?'Hide password':'Show password')">Show</button></div></div>
     <div class="lerr" id="le" role="status"></div>
@@ -471,8 +478,9 @@ body.mines #toast{background:#d9a441;color:#14110a}
     <div class="row-actions"><button class="btn" onclick="pickChoice('old')">Old bill</button><button class="btn" onclick="pickChoice('new')">New bill</button><button class="ghost" onclick="$('#choice').hidden=true">Cancel</button></div>
   </div>
 </div>
+<button id="mnu" type="button" aria-label="Show or hide menu" onclick="document.body.classList.toggle('mhide')">&#9776;</button>
 <div class="app">
-  <aside>
+  <aside onclick="if(event.target.closest('button[data-tab]'))document.body.classList.add('mhide')">
     <h1 id="brand">Billing</h1>
     <div id="viewbar" hidden></div>
     <div id="modbar" hidden></div>
@@ -3178,6 +3186,7 @@ async function startSession(p) {
   cur = p; acct = p; usersLoaded = false;
   db = load(); resetState(); afterLoad(); drawViewBar();
   $('#login').hidden = true; $('#lp').value = ''; $('#le').textContent = '';
+  document.body.classList.add('in', 'mhide');
   curMod = hasMod('bill') ? 'bill' : 'mines';
   applyNav(); go(firstTab() || 'dash');
   rrSeen = null; rrCache = []; setRRBadge(0); pollReq(true);
@@ -3186,14 +3195,26 @@ async function startSession(p) {
 async function login() {
   const err = m => { $('#le').textContent = m; };
   if (!sb) { err('Could not load the login service. Check the internet and refresh the page.'); return; }
-  const n = $('#lu').value.trim(), p = $('#lp').value;
-  if (!n || !p) { err('Enter your User ID and password.'); return; }
+  const n = IS_APK ? '' : $('#lu').value.trim(), p = $('#lp').value;
+  if (IS_APK ? !p : (!n || !p)) { err(IS_APK ? 'Enter your PIN.' : 'Enter your User ID and password.'); return; }
   const btn = document.querySelector('#login .lgo'); btn.disabled = true; err('Signing in…');
   try {
-    const r = await sb.auth.signInWithPassword({email: toEmail(n), password: p});
-    if (r.error) { err(/invalid|credentials/i.test(r.error.message) ? 'User ID or password is wrong. Try again.' : r.error.message); return; }
+    let email = toEmail(n);
+    if (IS_APK) { // APK: the PIN alone finds the account
+      const f = await sb.rpc('ib_pin_lookup', {p_pin: p});
+      if (f.error) { err(f.error.message); return; }
+      if (!f.data) { err('Wrong PIN. Try again.'); return; }
+      email = f.data;
+    }
+    const r = await sb.auth.signInWithPassword({email, password: p});
+    if (r.error) { err(/invalid|credentials/i.test(r.error.message) ? (IS_APK ? 'Wrong PIN. Try again.' : 'User ID or password is wrong. Try again.') : r.error.message); return; }
     const prof = await getProfile(r.data.user.id);
     if (!prof) { await sb.auth.signOut(); err('This account is not set up yet. Please ask the Admin.'); return; }
+    if (IS_APK) { // remember the PIN version; a change later forces logout
+      const s = await sb.rpc('ib_pin_stamp');
+      if (s.error || !s.data) { await sb.auth.signOut(); err('Could not finish sign in. Run the PIN SQL in Supabase.'); return; }
+      try { localStorage.setItem(STAMP_KEY, s.data); } catch (e) {}
+    }
     err('Opening your account…');
     await startSession(prof);
   } catch (e) { console.error(e); err('Could not sign in. Check the internet and try again.'); }
@@ -3205,6 +3226,7 @@ function endSession() {
   sharedDev = []; sentShare = ''; sharedAt = 0; tdStop(); tdAdminCfg = null; tdVeh = []; tdSel = ''; tdSent = 0; tdPkt = ''; tdMsg = {t: 'Result will appear here', s: ''};
   cur = null; acct = null; db = defaults(); remote = {core: {}, invoices: []}; sent = {core: '', inv: {}};
   rrSeen = null; rrCache = []; setRRBadge(0);
+  document.body.classList.remove('in', 'mhide');
   closeViewer(); closePay(); $('#choice').hidden = true; $('#main').innerHTML = ''; $('#viewbar').hidden = true;
   $('#login').hidden = false; $('#lu').value = ''; $('#lp').value = ''; $('#le').textContent = '';
 }
@@ -3212,14 +3234,56 @@ async function logout() {
   if (!(await flush()) && !confirm('Your last changes are not saved online yet. Log out anyway?')) return;
   const was = cur; cur = null;
   try { await sb.auth.signOut(); } catch (e) {}
+  try { localStorage.removeItem(STAMP_KEY); } catch (e) {}
   cur = was; endSession();
   $('#lu').focus();
 }
 if (sb) sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && cur) endSession(); });
+
+/* ---------- APK mode: PIN login + auto logout when the PIN is changed ---------- */
+const IS_APK = (() => {
+  try { if (/[?&]apk=1\b/.test(location.search)) localStorage.setItem('apk-mode', '1'); return !!window.Capacitor || localStorage.getItem('apk-mode') === '1'; }
+  catch (e) { return !!window.Capacitor; }
+})();
+const STAMP_KEY = 'pin-stamp';
+if (IS_APK) {
+  $('#lf').hidden = true; $('#lt').textContent = 'Enter PIN'; $('#ls').textContent = 'Enter your PIN to open your software.';
+  $('#lpl').textContent = 'PIN'; const lp = $('#lp'); lp.placeholder = 'Enter your PIN'; lp.setAttribute('inputmode', 'numeric'); lp.autocomplete = 'off';
+  $('#lshow').setAttribute('aria-label', 'Show PIN');
+}
+let pinChecking = false;
+async function pinKick(msg) {
+  await flush().catch(() => {}); // save pending work while the old session still works
+  const was = cur; cur = null;
+  try { await sb.auth.signOut(); } catch (e) {}
+  try { localStorage.removeItem(STAMP_KEY); } catch (e) {}
+  cur = was; if (cur) endSession();
+  $('#le').textContent = msg;
+}
+async function pinGuard() {
+  if (!IS_APK || !sb || !cur || pinChecking) return;
+  pinChecking = true;
+  try {
+    const s = await sb.rpc('ib_pin_stamp');
+    if (s.error) return; // offline or server busy: check again later
+    if (!s.data || s.data !== localStorage.getItem(STAMP_KEY)) await pinKick('Your PIN was changed. Please log in with the new PIN.');
+  } catch (e) { /* ignore */ }
+  finally { pinChecking = false; }
+}
+if (IS_APK) {
+  setInterval(pinGuard, 10000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pinGuard(); });
+  window.addEventListener('online', pinGuard);
+}
 (async function resume() {
   if (!sb) { $('#le').textContent = 'Could not load the login service. Check the internet and refresh the page.'; return; }
   try {
     const s = await sb.auth.getSession(); if (!s.data.session) return;
+    if (IS_APK) { // saved login is valid only while the PIN is the same as at login
+      const k = await sb.rpc('ib_pin_stamp');
+      if (k.error) { $('#le').textContent = 'Could not check your login. Check the internet and reopen the app.'; return; }
+      if (!k.data || k.data !== localStorage.getItem(STAMP_KEY)) { try { await sb.auth.signOut(); localStorage.removeItem(STAMP_KEY); } catch (e) {} $('#le').textContent = 'Please enter your PIN.'; return; }
+    }
     $('#le').textContent = 'Opening your account…';
     const prof = await getProfile(s.data.session.user.id);
     if (prof) await startSession(prof); else { $('#le').textContent = ''; await sb.auth.signOut(); }
