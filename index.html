@@ -451,6 +451,34 @@ body.mines #toast{background:#d9a441;color:#14110a}
   body.in.mhide aside{display:none}
   body.in main{padding-top:60px}
 }
+/* ---- phone / APK: every page must fit the screen width ---- */
+@media (max-width:900px){
+  html,body{max-width:100%;overflow-x:hidden}
+  main{padding:10px;overflow-x:hidden}
+  main > *{max-width:100%}
+  .tdp{padding:8px;border-radius:14px}
+  .tdp .td-layout,.tdd .charts,.charts{grid-template-columns:minmax(0,1fr)}
+  .tdp .td-layout > *,.tdp .stack,.tdp .glass,.tdp .status,.tdd .glass,.tdd .kpi,.card{min-width:0;max-width:100%}
+  .tdp .glass{padding:14px;border-radius:16px}
+  .tdp .two,.tdp .btns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .tdp .tbtn{font-size:13px;letter-spacing:0}
+  .tdp .tw,.scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tdp .f input{min-width:0}
+  .tdd .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tdd .kpi{padding:14px}
+  .tdd .kpi .kv{font-size:30px}
+  .tdd .kpi::after{width:38px;height:38px;font-size:18px}
+  .tdd .dn svg{width:140px;height:140px}
+  .tdd .hb .r{grid-template-columns:80px minmax(0,1fr) 40px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:14px 12px 14px 18px}
+  .stat .v{font-size:22px}
+  .stat .ic{display:none}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .bar{gap:6px}
+  .perms{grid-template-columns:1fr}
+  #viewer{padding:8px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 </head>
