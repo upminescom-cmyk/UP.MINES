@@ -83,6 +83,18 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 #login .lgo:hover{background:#ffbb55}
 #login .lgo:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#login .rings{animation:none}}
+#login .llink{display:block;width:100%;background:none;border:0;color:#a9d3d4;font:inherit;font-size:13px;margin-top:14px;cursor:pointer;text-decoration:underline;text-align:center}
+#login #lpin{font-size:26px;letter-spacing:10px;text-align:center}
+#pinset{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,25,28,.65)}
+#pinset[hidden]{display:none}
+#pinset .psb{width:100%;max-width:360px;background:#fff;color:#10282a;border-radius:14px;padding:26px 24px}
+#pinset h3{margin:0 0 6px}
+#pinset .psd{font-size:13px;color:#4a6a6c;margin-bottom:14px}
+#pinset input{display:block;width:100%;margin-bottom:10px;font-size:20px;letter-spacing:6px;text-align:center}
+#pinset .pse{color:#c0392b;min-height:1.3em;font-size:13px}
+#pinset .psb button{width:100%;margin-top:6px;padding:12px;border:0;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}
+#pinset .psb .ok{background:#f2a93b;color:#10282a}
+#pinset .psb .sk{background:none;color:#4a6a6c;font-weight:400;text-decoration:underline}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
 .stat{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:18px;font:inherit;color:var(--ink);cursor:pointer}
 .stat:hover{border-color:var(--accent)}
@@ -286,13 +298,26 @@ aside button .nb{display:inline-block;min-width:20px;margin-left:8px;padding:0 6
 
 /* ---- Update Tempering Data (TCP client look) ---- */
 .tdp{--acc:#4f46e5;--tl:rgba(100,116,139,.35);background:linear-gradient(135deg,#f8fafc 0%,#eef2ff 55%,#fdf2f8 100%);border-radius:18px;padding:16px;margin-top:12px}
-.tdp .td-layout{display:grid;gap:20px}
+.tdp,.tdp .td-layout>*{min-width:0;max-width:100%}
+.tdp .td-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 @media (min-width:1000px){.tdp .td-layout{grid-template-columns:400px minmax(0,1fr);align-items:start}}
+@media (max-width:600px){
+  .tdp{padding:10px;border-radius:14px}
+  .tdp .glass{padding:14px;border-radius:18px}
+  .tdp .two,.tdp .btns{gap:10px}
+  .tdp .f input,.tdp .f select{height:52px;font-size:15px;border-radius:14px}
+  .tdp .tbtn{height:48px;font-size:14px}
+  .tdp .status{padding:14px}
+  .tdp .db-head{flex-wrap:wrap;gap:10px}
+  .tdp th,.tdp td{padding:10px}
+}
 .tdp .glass{background:rgba(255,255,255,.65);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 8px 32px rgba(31,38,135,.1);padding:20px}
 .tdp .stack{display:grid;gap:14px}
 .tdp .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tdp .f{position:relative}
 .tdp .f input{width:100%;height:56px;padding:20px 16px 4px;font:500 16px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:rgba(255,255,255,.7);border:1.5px solid var(--tl);border-radius:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.tdp .f select{width:100%;height:56px;padding:22px 40px 4px 16px;font:500 16px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:rgba(255,255,255,.7);border:1.5px solid var(--tl);border-radius:16px;outline:none;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);background-position:calc(100% - 22px) 26px,calc(100% - 16px) 26px;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.tdp .f select:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
 .tdp .f input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(79,70,229,.12);outline:none}
 .tdp .f input[readonly],.tdp .f input:disabled{background:rgba(241,245,249,.7);cursor:not-allowed}
 .tdp .f label{position:absolute;left:16px;top:8px;margin:0;font-size:11.5px;font-weight:600;color:var(--acc);pointer-events:none}
@@ -395,14 +420,24 @@ body.mines #toast{background:#d9a441;color:#14110a}
   </div>
   <div class="lcard">
     <h2>Welcome back</h2><div class="sub">Sign in to open your IoT Bill / IoT Mines software.</div>
+<div id="pwview">
     <div class="f"><label for="lu">User ID</label><input id="lu" autocomplete="username" placeholder="Enter your user ID" onkeydown="if(event.key==='Enter')$('#lp').focus()"></div>
     <div class="f"><label for="lp">Password</label>
       <div class="pwbox"><input id="lp" type="password" autocomplete="current-password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')login()">
       <button type="button" id="lshow" aria-label="Show password" onclick="const p=$('#lp'),h=p.type==='password';p.type=h?'text':'password';this.textContent=h?'Hide':'Show';this.setAttribute('aria-label',h?'Hide password':'Show password')">Show</button></div></div>
+</div>
+<div id="pinview" hidden>
+  <div class="f"><label for="lpin">Enter your PIN</label><input id="lpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="••••" onkeydown="if(event.key==='Enter')pinLogin()"></div>
+</div>
     <div class="lerr" id="le" role="status"></div>
-    <button class="lgo" onclick="login()">Sign in</button>
+<div id="pwbtns"><button class="lgo" onclick="login()">Sign in</button><button type="button" class="llink" id="topin" hidden onclick="setMode('pin')">Use PIN instead</button></div>
+<div id="pinbtns" hidden><button class="lgo" onclick="pinLogin()">Sign in with PIN</button><button type="button" class="llink" onclick="setMode('pw')">Use User ID &amp; password</button></div>
   </div>
 </div>
+<div id="pinset" hidden><div class="psb"><h3>Set a quick PIN</h3><div class="psd">Next time you can sign in on this device with only a PIN (4 to 6 digits).</div>
+<input id="ps1" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="New PIN" onkeydown="if(event.key==='Enter')$('#ps2').focus()">
+<input id="ps2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Confirm PIN" onkeydown="if(event.key==='Enter')savePin()">
+<div class="pse" id="pse"></div><button class="ok" onclick="savePin()">Save PIN</button><button class="sk" onclick="closePinSet()">Skip</button></div></div>
 <div id="pay" hidden><div class="box" id="paybox"></div></div>
 <div id="choice" hidden>
   <div class="box"><h3>Which bill do you want to open?</h3>
@@ -2238,8 +2273,8 @@ async function renderTD() {
       <div class="f"><label for="td-vendor">Company</label><select id="td-vendor" data-lock onchange="tdVendorChange(this.value)">${TD_VENDORS.map(([label, id]) => `<option value="${id}" ${tdVendor === id ? 'selected' : ''}>${esc(label)}</option>`).join('')}</select></div>
       ${fld('td-imei', 'IMEI', tdJob ? tdJob.imei : '', `inputmode="numeric" maxlength="15" placeholder="15 digit IMEI" data-lock onkeydown="if (event.key === 'Enter') tdStart()"`)}
       ${fld('td-veh', 'Vehicle No', tdJob ? tdJob.veh || '' : '', `placeholder="e.g. UP79AT4176" style="text-transform:uppercase" onkeydown="if (event.key === 'Enter') tdCheckBtn()"`)}
-      ${adm ? `<div class="two">${fld('tp-lat', 'Lat', c.lat, `inputmode="decimal" data-lock oninput="tdLatPaste(this)"`)}${fld('tp-lon', 'Lon', c.lon, `inputmode="decimal" data-lock`)}</div>
-      ${fld('tp-ip', 'Server IP', c.ip, 'data-lock')}
+      <div class="two">${fld('tp-lat', 'Lat', c.lat, `inputmode="decimal" placeholder="e.g. 24.5764903" data-lock oninput="tdLatPaste(this)"`)}${fld('tp-lon', 'Long', c.lon, `inputmode="decimal" placeholder="e.g. 84.9573482" data-lock`)}</div>
+      ${adm ? `${fld('tp-ip', 'Server IP', c.ip, 'data-lock')}
       ${fld('tp-port', 'Port', c.port, `inputmode="numeric" data-lock`)}
       ${fld('tp-url', 'Send address (Supabase function)', c.url, 'data-lock')}` : ''}
       <div class="btns"><button class="tbtn" id="td-start" onclick="tdStart()">START LOOP</button><button class="tbtn" id="td-stop" onclick="tdStop()" disabled>STOP</button></div>
@@ -2325,7 +2360,7 @@ function tdSelect(o, id) {
   tdSel = o + '/' + id;
   $('#td-imei').value = v.imei;
   $('#td-veh').value = v.vehicle || '';
-  if (cur.role === 'admin') { if (v.lat && $('#tp-lat')) $('#tp-lat').value = v.lat; if (v.lon && $('#tp-lon')) $('#tp-lon').value = v.lon; }
+  if (v.lat && $('#tp-lat')) $('#tp-lat').value = v.lat; if (v.lon && $('#tp-lon')) $('#tp-lon').value = v.lon;
   tdDraw();
 }
 function tdForm(o, id) {
@@ -2451,7 +2486,9 @@ async function tdStart() {
   if (!sel || sel.imei !== imei) sel = tdVeh.find(v => v.owner === cur.id && v.imei === imei) || null;
   const num = (x, d) => { const n = parseFloat(x); return Number.isFinite(n) ? n : parseFloat(d); };
   const fix = (n, d) => Number.isFinite(n) ? n : parseFloat(d);
-  const lat = fix(adm ? num(c.lat, TD_DEF.lat) : num(sel && sel.lat, c.lat), TD_DEF.lat), lon = fix(adm ? num(c.lon, TD_DEF.lon) : num(sel && sel.lon, c.lon), TD_DEF.lon);
+  const tLat = parseFloat(($('#tp-lat') || {}).value), tLon = parseFloat(($('#tp-lon') || {}).value);
+  const lat = adm ? fix(num(c.lat, TD_DEF.lat), TD_DEF.lat) : (Number.isFinite(tLat) ? tLat : fix(num(sel && sel.lat, c.lat), TD_DEF.lat));
+  const lon = adm ? fix(num(c.lon, TD_DEF.lon), TD_DEF.lon) : (Number.isFinite(tLon) ? tLon : fix(num(sel && sel.lon, c.lon), TD_DEF.lon));
   tdJob = {imei, c, adm, lat, lon, owner: sel ? sel.owner : cur.id, veh: normVeh(($('#td-veh') || {}).value), vendor: tdVendor};
   tdRun = true; tdSent = 0; tdPkt = '';
   tdUI(); tdStatus('Starting loop…', 'run');
@@ -2730,7 +2767,7 @@ async function renderUsers() {
         <td>${MODS.filter(([k]) => (Array.isArray((x.perms || {})._mods) ? x.perms._mods : ['bill']).includes(k)).map(m => m[1]).join(', ')}</td>
         <td class="rt">${PERMS.filter(([k]) => pv(x.perms || {}, k) && (Array.isArray((x.perms || {})._mods) ? x.perms._mods : ['bill']).includes('bill')).concat(MINE_PERMS.filter(([k]) => (x.perms || {})[k] && Array.isArray(x.perms._mods) && x.perms._mods.includes('mines'))).map(p => p[1]).join(', ') || 'None'}</td>
         <td class="num">${billCounts[x.id] || 0}</td>
-        <td><div class="row-actions"><button class="ghost" onclick="viewAs('${x.id}')">Open data</button><button class="ghost" onclick="editU = '${x.id}'; tmpLogo = usersCache.find(y => y.id === '${x.id}').logo || ''; renderUsers(); window.scrollTo(0, 0)">Edit</button>
+        <td><div class="row-actions"><button class="ghost" onclick="viewAs('${x.id}')">Open data</button>
         <button class="ghost danger" onclick="delUser('${x.id}')">Delete</button></div></td></tr>`).join('')
         : '<tr><td colspan="7" class="empty">No accounts yet. Create the first one above.</td></tr>'}</tbody></table></div></div>
     ${hasOld ? `<div class="card"><h3>Old data found in this browser</h3>
@@ -2851,21 +2888,89 @@ async function startSession(p) {
   rrSeen = null; rrCache = []; setRRBadge(0); pollReq(true);
   return true;
 }
-async function login() {
+/* ---------- PIN login (this device only) ---------- */
+const PINKEY = 'ibpin1';
+let pendCred = null;
+const pinOk = () => !!(window.crypto && crypto.subtle);
+const pinLoad = () => { try { return JSON.parse(localStorage.getItem(PINKEY) || 'null'); } catch (e) { return null; } };
+const pinStore = d => { try { localStorage.setItem(PINKEY, JSON.stringify(d)); } catch (e) {} };
+const pinClear = () => { try { localStorage.removeItem(PINKEY); } catch (e) {} };
+const b64 = a => btoa(String.fromCharCode.apply(null, new Uint8Array(a)));
+const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function pinKey(pin, salt) {
+  const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256'}, m, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+async function pinSave(u, pw, pin) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await pinKey(pin, salt), new TextEncoder().encode(pw));
+  pinStore({u, s: b64(salt), i: b64(iv), c: b64(ct), f: 0});
+}
+function setMode(m) {
+  const d = pinOk() ? pinLoad() : null;
+  if (m === 'pin' && !d) m = 'pw';
+  $('#pwview').hidden = $('#pwbtns').hidden = m === 'pin';
+  $('#pinview').hidden = $('#pinbtns').hidden = m !== 'pin';
+  $('#topin').hidden = !d;
+  $('#le').textContent = '';
+  if (m === 'pin') { $('#lpin').value = ''; setTimeout(() => $('#lpin').focus(), 50); }
+  else if (d && !$('#lu').value) $('#lu').value = d.u;
+}
+function initLoginMode() { setMode(pinOk() && pinLoad() ? 'pin' : 'pw'); }
+function offerPin(u, p) {
+  if (!pinOk()) return;
+  pendCred = {u, p}; $('#ps1').value = $('#ps2').value = ''; $('#pse').textContent = ''; $('#pinset').hidden = false; $('#ps1').focus();
+}
+function closePinSet() { pendCred = null; $('#pinset').hidden = true; }
+async function savePin() {
+  const a = $('#ps1').value.trim(), b = $('#ps2').value.trim(), e = m => { $('#pse').textContent = m; };
+  if (!/^\d{4,6}$/.test(a)) { e('PIN must be 4 to 6 digits.'); return; }
+  if (a !== b) { e('The two PINs do not match.'); return; }
+  if (!pendCred) { closePinSet(); return; }
+  try { await pinSave(pendCred.u, pendCred.p, a); toast('PIN saved. Next time sign in with PIN.'); } catch (x) { console.error(x); toast('Could not save the PIN on this device.'); }
+  closePinSet();
+}
+async function signIn(n, p, fromPin) {
   const err = m => { $('#le').textContent = m; };
   if (!sb) { err('Could not load the login service. Check the internet and refresh the page.'); return; }
-  const n = $('#lu').value.trim(), p = $('#lp').value;
-  if (!n || !p) { err('Enter your User ID and password.'); return; }
-  const btn = document.querySelector('#login .lgo'); btn.disabled = true; err('Signing in…');
+  const btn = document.querySelector(fromPin ? '#pinbtns .lgo' : '#pwbtns .lgo'); btn.disabled = true; err('Signing in…');
   try {
     const r = await sb.auth.signInWithPassword({email: toEmail(n), password: p});
-    if (r.error) { err(/invalid|credentials/i.test(r.error.message) ? 'User ID or password is wrong. Try again.' : r.error.message); return; }
+    if (r.error) {
+      if (/invalid|credentials/i.test(r.error.message)) {
+        if (fromPin) { pinClear(); setMode('pw'); $('#lu').value = n; err('Your password was changed. Please sign in with User ID and password.'); }
+        else err('User ID or password is wrong. Try again.');
+      } else err(r.error.message);
+      return;
+    }
     const prof = await getProfile(r.data.user.id);
     if (!prof) { await sb.auth.signOut(); err('This account is not set up yet. Please ask the Admin.'); return; }
     err('Opening your account…');
-    await startSession(prof);
+    const ok = await startSession(prof);
+    if (ok && !fromPin) offerPin(n, p);
   } catch (e) { console.error(e); err('Could not sign in. Check the internet and try again.'); }
   finally { btn.disabled = false; }
+}
+async function login() {
+  const n = $('#lu').value.trim(), p = $('#lp').value;
+  if (!n || !p) { $('#le').textContent = 'Enter your User ID and password.'; return; }
+  await signIn(n, p, false);
+}
+async function pinLogin() {
+  const err = m => { $('#le').textContent = m; };
+  const d = pinLoad(); if (!d || !pinOk()) { setMode('pw'); return; }
+  const pin = $('#lpin').value.trim();
+  if (!/^\d{4,6}$/.test(pin)) { err('Enter your 4 to 6 digit PIN.'); return; }
+  let pw;
+  try { pw = new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(d.i)}, await pinKey(pin, unb64(d.s)), unb64(d.c))); }
+  catch (e) {
+    d.f = (d.f || 0) + 1; $('#lpin').value = '';
+    if (d.f >= 5) { pinClear(); setMode('pw'); err('Too many wrong PINs. Please sign in with User ID and password.'); }
+    else { pinStore(d); err('Wrong PIN. ' + (5 - d.f) + ' tries left.'); }
+    return;
+  }
+  if (d.f) { d.f = 0; pinStore(d); }
+  await signIn(d.u, pw, true);
 }
 function endSession() {
   curMod = 'bill'; document.body.classList.remove('mines'); $('#modbar').hidden = true; mEditT = null;
@@ -2875,14 +2980,16 @@ function endSession() {
   rrSeen = null; rrCache = []; setRRBadge(0);
   closeViewer(); closePay(); $('#choice').hidden = true; $('#main').innerHTML = ''; $('#viewbar').hidden = true;
   $('#login').hidden = false; $('#lu').value = ''; $('#lp').value = ''; $('#le').textContent = '';
+  initLoginMode();
 }
 async function logout() {
   if (!(await flush()) && !confirm('Your last changes are not saved online yet. Log out anyway?')) return;
   const was = cur; cur = null;
   try { await sb.auth.signOut(); } catch (e) {}
   cur = was; endSession();
-  $('#lu').focus();
+  if (!$('#pinview').hidden) $('#lpin').focus(); else $('#lu').focus();
 }
+initLoginMode();
 if (sb) sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && cur) endSession(); });
 (async function resume() {
   if (!sb) { $('#le').textContent = 'Could not load the login service. Check the internet and refresh the page.'; return; }
