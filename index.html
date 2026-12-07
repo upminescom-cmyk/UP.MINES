@@ -2334,6 +2334,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && cu
 const TD_TPL = "$DP,TNOWTN,2.0.8,NR,01,L,{IMEI},0000,1,{DATE},{TIME},{LAT},{NS},{LON},{EW},{SPD},{HDG},45,265.5,0.60,0.40,airtel,0,1,25.6,4.0,0,O,29,404,97,06BC,3014,31,06BC,8E3C,31,06BC,8E1E,31,06BC,6E01,31,06BC,585A,0000,00,0,85091.887,0,0,{SEQ},(),{CRC}*";
 const TD_DEF = {ip: '154.210.168.75', port: '4002', lat: '30.0098235', lon: '77.5719748', url: 'https://xudvdqopdntcgnwzkiny.supabase.co/functions/v1/send'};
 let tdEvery = 10; // seconds between two packets (set from the Interval box)
+let tdCrlf = false; // Admin option: add \r\n at the end of each packet
 function tdIntSet(v) { const n = parseFloat(v); if (Number.isFinite(n) && n >= 1 && n <= 86400) tdEvery = n; }
 const TDV = 'tdveh:'; // one row per vehicle, kept in ib_docs
 let tdVeh = [], tdSel = '', tdAdminCfg = null, tdRun = false, tdTimer = null, tdSent = 0, tdBusy = false, tdJob = null, tdPkt = '';
@@ -2363,8 +2364,10 @@ async function tdFreshUser() { // user: pick up the newest IP / port the Admin s
 }
 
 /* packet */
+let tdTZ = 'utc'; // 'utc' or 'ist' — which clock the DATE/TIME fields use
 function tdPacket(imei, lat, lon, seq, spd, hdg) {
-  const d = new Date(), z = n => String(n).padStart(2, '0');
+  let d = new Date(); const z = n => String(n).padStart(2, '0');
+  if (tdTZ === 'ist') d = new Date(d.getTime() + 5.5 * 3600000); // IST = UTC + 5:30; read with getUTC* below so the shifted value isn't re-shifted by the browser's own zone
   const v = {IMEI: imei, DATE: z(d.getUTCDate()) + z(d.getUTCMonth() + 1) + d.getUTCFullYear(), TIME: z(d.getUTCHours()) + z(d.getUTCMinutes()) + z(d.getUTCSeconds()),
     LAT: Math.abs(lat).toFixed(8), NS: lat < 0 ? 'S' : 'N', LON: Math.abs(lon).toFixed(8), EW: lon < 0 ? 'W' : 'E', SPD: (+spd || 0).toFixed(1), HDG: (((+hdg || 0) % 360 + 360) % 360).toFixed(2), SEQ: String(seq % 1000000).padStart(6, '0')};
   let p = TD_TPL; Object.keys(v).forEach(k => { p = p.replace('{' + k + '}', v[k]); });
@@ -2388,10 +2391,12 @@ async function renderTD() {
       ${fld('td-imei', 'IMEI', tdJob ? tdJob.imei : '', `inputmode="numeric" maxlength="15" placeholder="15 digit IMEI" data-lock onkeydown="if (event.key === 'Enter') tdStart()"`)}
       ${fld('td-veh', 'Vehicle No', tdJob ? tdJob.veh || '' : '', `placeholder="e.g. UP79AT4176" style="text-transform:uppercase" oninput="tdVehFill(this.value)" onkeydown="if (event.key === 'Enter') tdCheckBtn()"`)}
       ${fld('td-int', 'Interval (seconds)', tdEvery, `inputmode="decimal" placeholder="e.g. 10" data-lock oninput="tdIntSet(this.value)" onkeydown="if (event.key === 'Enter') tdStart()"`)}
+      <div class="f"><select id="td-tz" data-lock onchange="tdTZ = this.value" style="width:100%;height:56px;padding:20px 16px 4px;border:1.5px solid var(--tl);border-radius:16px;background:rgba(255,255,255,.7)"><option value="utc" ${tdTZ === 'utc' ? 'selected' : ''}>UTC</option><option value="ist" ${tdTZ === 'ist' ? 'selected' : ''}>IST (India, UTC+5:30)</option></select><label style="position:absolute;left:16px;top:8px;margin:0;font-size:11.5px;font-weight:600;color:var(--acc)">Date/Time sent as</label></div>
       ${adm ? `<div class="two">${fld('tp-lat', 'Lat', c.lat, `inputmode="decimal" data-lock oninput="tdLatPaste(this)"`)}${fld('tp-lon', 'Lon', c.lon, `inputmode="decimal" data-lock`)}</div>
       ${fld('tp-ip', 'Server IP', c.ip, 'data-lock')}
       ${fld('tp-port', 'Port', c.port, `inputmode="numeric" data-lock`)}
-      ${fld('tp-url', 'Send address (Supabase function)', c.url, 'data-lock')}` : ''}
+      ${fld('tp-url', 'Send address (Supabase function)', c.url, 'data-lock')}
+      <label style="display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px;color:#334155"><input type="checkbox" id="td-crlf" data-lock style="width:auto;height:auto" ${tdCrlf ? 'checked' : ''} onchange="tdCrlf = this.checked">Add CRLF (\\r\\n) at end of packet</label>` : ''}
       <div class="btns"><button class="tbtn" id="td-start" onclick="tdStart()">START LOOP</button><button class="tbtn" id="td-stop" onclick="tdStop()" disabled>STOP</button></div>
       <button class="tbtn" id="td-chk" onclick="tdCheckBtn()">CHECK VEHICLE STATUS</button>
       ${adm ? `<button class="tbtn" id="td-save" data-lock onclick="tdSave()">SAVE IP &amp; PORT</button><div class="tnote">Saved settings are also applied to all user accounts. Users only enter the IMEI.</div>` : ''}
@@ -2834,7 +2839,7 @@ async function tdStart() {
   const num = (x, d) => { const n = parseFloat(x); return Number.isFinite(n) ? n : parseFloat(d); };
   const fix = (n, d) => Number.isFinite(n) ? n : parseFloat(d);
   const lat = fix(adm ? num(c.lat, TD_DEF.lat) : num(sel && sel.lat, c.lat), TD_DEF.lat), lon = fix(adm ? num(c.lon, TD_DEF.lon) : num(sel && sel.lon, c.lon), TD_DEF.lon);
-  tdJob = {imei, c, adm, lat, lon, spd: TD_SPD_MIN + Math.random() * (TD_SPD_MAX - TD_SPD_MIN), hdg: 207.78, owner: sel ? sel.owner : cur.id, veh: normVeh(($('#td-veh') || {}).value)};
+  tdJob = {imei, c, adm, lat, lon, spd: TD_SPD_MIN + Math.random() * (TD_SPD_MAX - TD_SPD_MIN), hdg: 207.78, crlf: adm && !!($('#td-crlf') && $('#td-crlf').checked), owner: sel ? sel.owner : cur.id, veh: normVeh(($('#td-veh') || {}).value)};
   tdRun = true; tdSent = 0; tdPkt = '';
   tdUI(); tdStatus('Sending first packet…', 'sending');
   const job = tdJob;
@@ -2864,7 +2869,7 @@ async function tdSendOnce() {
   let ok = false, err = '', res = {};
   try {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
-    const r = await fetch(j.c.url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ip: j.c.ip, port: +j.c.port, packet, imei: j.imei, append_crlf: false, wait_reply: true, timeout: Math.max(1, Math.min(5, Math.floor(tdEvery)))}), signal: ctl.signal});
+    const r = await fetch(j.c.url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ip: j.c.ip, port: +j.c.port, packet, imei: j.imei, append_crlf: !!j.crlf, wait_reply: true, timeout: Math.max(1, Math.min(5, Math.floor(tdEvery)))}), signal: ctl.signal});
     clearTimeout(t);
     res = await r.json(); ok = !!(res && res.ok); err = ok ? '' : ((res && res.error) || 'Server did not accept the data');
   } catch (e) { err = e.name === 'AbortError' ? 'Server took too long' : 'Could not reach the server'; }
