@@ -83,28 +83,6 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 #login .lgo:hover{background:#ffbb55}
 #login .lgo:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#login .rings{animation:none}}
-#login .rings{display:none}
-#login .lscene{position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:1000px;background:#111924}
-#login .lscene .tilt{position:absolute;inset:-6%;transform-origin:50% 60%;animation:lsway 14s ease-in-out infinite;will-change:transform}
-#login .lscene svg{width:100%;height:100%;display:block}
-#login .lscene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(8,14,22,.25) 0%,rgba(8,14,22,.78) 100%)}
-@keyframes lsway{0%,100%{transform:rotateX(14deg) rotateY(-5deg) scale(1.12)}50%{transform:rotateX(9deg) rotateY(5deg) scale(1.18)}}
-@media (prefers-reduced-motion:reduce){#login .lscene .tilt{animation:none;transform:rotateX(12deg) scale(1.12)}}
-#login .lbrand,#login .lcard{z-index:2}
-#login .lver{margin-top:16px;text-align:center;font-size:12px;color:#7fb0b2;letter-spacing:.5px}
-#login .llink[hidden]{display:none}
-#login .llink{display:block;width:100%;background:none;border:0;color:#a9d3d4;font:inherit;font-size:13px;margin-top:14px;cursor:pointer;text-decoration:underline;text-align:center}
-#login #lpin{font-size:26px;letter-spacing:10px;text-align:center}
-#pinset{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,25,28,.65)}
-#pinset[hidden]{display:none}
-#pinset .psb{width:100%;max-width:360px;background:#fff;color:#10282a;border-radius:14px;padding:26px 24px}
-#pinset h3{margin:0 0 6px}
-#pinset .psd{font-size:13px;color:#4a6a6c;margin-bottom:14px}
-#pinset input{display:block;width:100%;margin-bottom:10px;font-size:20px;letter-spacing:6px;text-align:center}
-#pinset .pse{color:#c0392b;min-height:1.3em;font-size:13px}
-#pinset .psb button{width:100%;margin-top:6px;padding:12px;border:0;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}
-#pinset .psb .ok{background:#f2a93b;color:#10282a}
-#pinset .psb .sk{background:none;color:#4a6a6c;font-weight:400;text-decoration:underline}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
 .stat{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:18px;font:inherit;color:var(--ink);cursor:pointer}
 .stat:hover{border-color:var(--accent)}
@@ -306,28 +284,53 @@ aside button .nb{display:inline-block;min-width:20px;margin-left:8px;padding:0 6
 .rr-note.bad{color:var(--danger)}
 .rr-act{display:grid;gap:6px;min-width:190px}
 
+/* ---- Tempering Dashboard (graphs) ---- */
+.tdd .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.tdd .kpi{position:relative;overflow:hidden;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:18px 20px;box-shadow:0 8px 28px rgba(31,38,135,.10)}
+.tdd .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,#4f46e5)}
+.tdd .kpi .kl{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tdd .kpi .kv{font-size:36px;font-weight:800;line-height:1.15;margin-top:6px;color:var(--c,#4f46e5);font-variant-numeric:tabular-nums}
+.tdd .kpi .ks{font-size:12.5px;color:var(--muted);margin-top:2px}
+.tdd .charts{display:grid;gap:18px}
+@media (min-width:1100px){.tdd .charts.c2{grid-template-columns:1fr 1fr}}
+.tdd .glass{margin-bottom:0}
+.tdd .ct{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tdd .ct h3{margin:0;font-size:15px;font-weight:700}
+.tdd .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.tdd .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tdd svg.ch{width:100%;height:auto;display:block}
+.tdd svg.ch text{font-family:"Segoe UI",system-ui,sans-serif}
+.tdd .dn{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.tdd .dn svg{width:170px;height:170px;flex-shrink:0}
+.tdd .dl{display:grid;gap:8px;font-size:13.5px}
+.tdd .dl div{display:flex;align-items:center;gap:8px}
+.tdd .dl i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.tdd .dl b{margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}
+.tdd .hb{display:grid;gap:9px}
+.tdd .hb .r{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;font-size:13px}
+.tdd .hb .r span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.tdd .hb .tr{height:14px;background:rgba(148,163,184,.22);border-radius:99px;overflow:hidden}
+.tdd .hb .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#06b6d4)}
+.tdd .hb .r b{text-align:right;font-variant-numeric:tabular-nums}
+.tdseg{display:inline-flex;background:rgba(255,255,255,.7);border:1px solid var(--tl);border-radius:999px;padding:3px}
+.tdseg button{border:0;background:none;padding:6px 14px;border-radius:999px;font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer;color:var(--muted)}
+.tdseg button.on{background:#4f46e5;color:#fff}
+.tdd .nodata{color:var(--muted);text-align:center;padding:30px 10px;font-size:14px}
+.tdp .fbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.tdp .fbar>div{min-width:170px;flex:1}
+.tdp .fbar label{color:var(--muted);font-size:12px}
+.tdp .fbar select,.tdp .fbar input{height:42px;border-radius:12px;background:rgba(255,255,255,.8)}
+.tdp .fcnt{font-size:13px;font-weight:600;color:var(--acc);margin:-4px 0 12px}
+
 /* ---- Update Tempering Data (TCP client look) ---- */
 .tdp{--acc:#4f46e5;--tl:rgba(100,116,139,.35);background:linear-gradient(135deg,#f8fafc 0%,#eef2ff 55%,#fdf2f8 100%);border-radius:18px;padding:16px;margin-top:12px}
-.tdp,.tdp .td-layout>*{min-width:0;max-width:100%}
-.tdp .td-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.tdp .td-layout{display:grid;gap:20px}
 @media (min-width:1000px){.tdp .td-layout{grid-template-columns:400px minmax(0,1fr);align-items:start}}
-@media (max-width:600px){
-  .tdp{padding:10px;border-radius:14px}
-  .tdp .glass{padding:14px;border-radius:18px}
-  .tdp .two,.tdp .btns{gap:10px}
-  .tdp .f input,.tdp .f select{height:52px;font-size:15px;border-radius:14px}
-  .tdp .tbtn{height:48px;font-size:14px}
-  .tdp .status{padding:14px}
-  .tdp .db-head{flex-wrap:wrap;gap:10px}
-  .tdp th,.tdp td{padding:10px}
-}
 .tdp .glass{background:rgba(255,255,255,.65);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 8px 32px rgba(31,38,135,.1);padding:20px}
 .tdp .stack{display:grid;gap:14px}
 .tdp .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tdp .f{position:relative}
 .tdp .f input{width:100%;height:56px;padding:20px 16px 4px;font:500 16px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:rgba(255,255,255,.7);border:1.5px solid var(--tl);border-radius:16px;outline:none;transition:border-color .2s,box-shadow .2s}
-.tdp .f select{width:100%;height:56px;padding:22px 40px 4px 16px;font:500 16px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:rgba(255,255,255,.7);border:1.5px solid var(--tl);border-radius:16px;outline:none;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);background-position:calc(100% - 22px) 26px,calc(100% - 16px) 26px;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
-.tdp .f select:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
 .tdp .f input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(79,70,229,.12);outline:none}
 .tdp .f input[readonly],.tdp .f input:disabled{background:rgba(241,245,249,.7);cursor:not-allowed}
 .tdp .f label{position:absolute;left:16px;top:8px;margin:0;font-size:11.5px;font-weight:600;color:var(--acc);pointer-events:none}
@@ -418,38 +421,84 @@ body.mines #toast{background:#d9a441;color:#14110a}
 .mn .pin{animation:pinb 2.4s ease-in-out infinite}
 .mn .route{animation:dashm 3s linear infinite}
 @media (prefers-reduced-motion:reduce){.mn .pin,.mn .route{animation:none}}
+
+/* ---- Tempering Dashboard: colourful look ---- */
+.tdp.tdd{background:linear-gradient(135deg,#e0e7ff 0%,#fae8ff 50%,#cffafe 100%)}
+.tdd .kpi{background:linear-gradient(135deg,var(--g1),var(--g2));border:0;color:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 16px 30px -12px var(--g2)}
+.tdd .kpi:before{display:none}
+.tdd .kpi .kl,.tdd .kpi .ks{color:rgba(255,255,255,.88)}
+.tdd .kpi .kv{color:#fff;font-size:42px}
+.tdd .kpi::after{content:var(--ic);position:absolute;right:16px;top:16px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:24px}
+.tdd .kpi:nth-child(1){--g1:#6366f1;--g2:#a855f7;--ic:"\1F4E1"}
+.tdd .kpi:nth-child(2){--g1:#0ea5e9;--g2:#14b8a6;--ic:"\1F4CA"}
+.tdd .kpi:nth-child(3){--g1:#f59e0b;--g2:#f97316;--ic:"\1F69A"}
+.tdd .kpi:nth-child(4){--g1:#ec4899;--g2:#f43f5e;--ic:"\1F5C2"}
+.tdd .glass{border-top:4px solid #8b5cf6;background:rgba(255,255,255,.85)}
+.tdd .ct h3,.tdd .db-head h2{background:linear-gradient(90deg,#4f46e5,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tdd th{background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;border-bottom:0}
+.tdd th:first-child{border-top-left-radius:12px}.tdd th:last-child{border-top-right-radius:12px}
+.tdd tbody tr:nth-child(even){background:rgba(238,242,255,.7)}
+.tdd tbody tr:hover{background:rgba(224,231,255,.9)}
+.tdd .pg{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:600;color:#4338ca}
+.tdd .pg .pill{height:38px;padding:0 18px}
+.tdd .pg .pill:disabled{opacity:.4;cursor:not-allowed}
+.tdd .cnt{background:linear-gradient(90deg,#c7d2fe,#e9d5ff);color:#4338ca}
+.tdd .lg i{border-radius:50%}
+/* ---- phone / APK: menu can be hidden with the ☰ button ---- */
+#mnu{display:none}
+@media (max-width:720px){
+  body.in #mnu{display:block;position:fixed;top:8px;right:10px;z-index:9;width:44px;height:44px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:24px;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:pointer}
+  body.in.mhide aside{display:none}
+  body.in main{padding-top:60px}
+}
+/* ---- phone / APK: every page must fit the screen width ---- */
+@media (max-width:900px){
+  html,body{max-width:100%;overflow-x:hidden}
+  main{padding:10px;overflow-x:hidden}
+  main > *{max-width:100%}
+  .tdp{padding:8px;border-radius:14px}
+  .tdp .td-layout,.tdd .charts,.charts{grid-template-columns:minmax(0,1fr)}
+  .tdp .td-layout > *,.tdp .stack,.tdp .glass,.tdp .status,.tdd .glass,.tdd .kpi,.card{min-width:0;max-width:100%}
+  .tdp .glass{padding:14px;border-radius:16px}
+  .tdp .two,.tdp .btns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .tdp .tbtn{font-size:13px;letter-spacing:0}
+  .tdp .tw,.scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tdp .f input{min-width:0}
+  .tdd .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tdd .kpi{padding:14px}
+  .tdd .kpi .kv{font-size:30px}
+  .tdd .kpi::after{width:38px;height:38px;font-size:18px}
+  .tdd .dn svg{width:140px;height:140px}
+  .tdd .hb .r{grid-template-columns:80px minmax(0,1fr) 40px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:14px 12px 14px 18px}
+  .stat .v{font-size:22px}
+  .stat .ic{display:none}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .bar{gap:6px}
+  .perms{grid-template-columns:1fr}
+  #viewer{padding:8px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 </head>
 <body>
 <div id="login">
-  <div class="lscene mn" id="lscene" aria-hidden="true"></div>
   <svg class="rings" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="120" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.2"/><circle cx="500" cy="500" r="220" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.2" stroke-dasharray="4 10"/><circle cx="500" cy="500" r="330" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.2"/><circle cx="500" cy="500" r="440" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1.2" stroke-dasharray="2 14"/><circle cx="500" cy="500" r="540" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1.2"/><circle cx="500" cy="280" r="5" fill="#f2a93b" opacity=".75"/><circle cx="830" cy="500" r="5" fill="#f2a93b" opacity=".75"/><circle cx="300" cy="820" r="5" fill="#f2a93b" opacity=".75"/><circle cx="190" cy="380" r="5" fill="#f2a93b" opacity=".75"/></svg>
   <div class="lbrand">
     <svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="4" fill="#f2a93b"/><path d="M8 17a9 9 0 0 1 9-9M26 17a9 9 0 0 1-9 9M3.5 17A13.5 13.5 0 0 1 17 3.5M30.5 17A13.5 13.5 0 0 1 17 30.5" stroke="#7de0d0" stroke-width="2.2" stroke-linecap="round"/></svg>
     IoT Solution
   </div>
   <div class="lcard">
-    <h2>Welcome back</h2><div class="sub">Sign in to open your IoT Bill / IoT Mines software.</div>
-<div id="pwview">
-    <div class="f"><label for="lu">User ID</label><input id="lu" autocomplete="username" placeholder="Enter your user ID" onkeydown="if(event.key==='Enter')$('#lp').focus()"></div>
-    <div class="f"><label for="lp">Password</label>
+    <h2 id="lt">Welcome back</h2><div class="sub" id="ls">Sign in to open your IoT Bill / IoT Mines software.</div>
+    <div class="f" id="lf"><label for="lu">User ID</label><input id="lu" autocomplete="username" placeholder="Enter your user ID" onkeydown="if(event.key==='Enter')$('#lp').focus()"></div>
+    <div class="f"><label for="lp" id="lpl">Password</label>
       <div class="pwbox"><input id="lp" type="password" autocomplete="current-password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')login()">
       <button type="button" id="lshow" aria-label="Show password" onclick="const p=$('#lp'),h=p.type==='password';p.type=h?'text':'password';this.textContent=h?'Hide':'Show';this.setAttribute('aria-label',h?'Hide password':'Show password')">Show</button></div></div>
-</div>
-<div id="pinview" hidden>
-  <div class="f"><label for="lpin">Enter your PIN</label><input id="lpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="••••" onkeydown="if(event.key==='Enter')pinLogin()"></div>
-</div>
     <div class="lerr" id="le" role="status"></div>
-<div id="pwbtns"><button class="lgo" onclick="login()">Sign in</button><button type="button" class="llink" id="topin" hidden onclick="setMode('pin')">Use PIN instead</button></div>
-<div id="pinbtns" hidden><button class="lgo" onclick="pinLogin()">Sign in with PIN</button><button type="button" class="llink" onclick="setMode('pw')">Use User ID &amp; password</button></div>
-<div class="lver">Version 1.0.1</div>
+    <button class="lgo" onclick="login()">Sign in</button>
   </div>
 </div>
-<div id="pinset" hidden><div class="psb"><h3>Set a quick PIN</h3><div class="psd">Next time you can sign in on this device with only a PIN (4 to 6 digits).</div>
-<input id="ps1" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="New PIN" onkeydown="if(event.key==='Enter')$('#ps2').focus()">
-<input id="ps2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Confirm PIN" onkeydown="if(event.key==='Enter')savePin()">
-<div class="pse" id="pse"></div><button class="ok" onclick="savePin()">Save PIN</button><button class="sk" onclick="closePinSet()">Skip</button></div></div>
 <div id="pay" hidden><div class="box" id="paybox"></div></div>
 <div id="choice" hidden>
   <div class="box"><h3>Which bill do you want to open?</h3>
@@ -457,8 +506,9 @@ body.mines #toast{background:#d9a441;color:#14110a}
     <div class="row-actions"><button class="btn" onclick="pickChoice('old')">Old bill</button><button class="btn" onclick="pickChoice('new')">New bill</button><button class="ghost" onclick="$('#choice').hidden=true">Cancel</button></div>
   </div>
 </div>
+<button id="mnu" type="button" aria-label="Show or hide menu" onclick="document.body.classList.toggle('mhide')">&#9776;</button>
 <div class="app">
-  <aside>
+  <aside onclick="if(event.target.closest('button[data-tab]'))document.body.classList.add('mhide')">
     <h1 id="brand">Billing</h1>
     <div id="viewbar" hidden></div>
     <div id="modbar" hidden></div>
@@ -468,6 +518,7 @@ body.mines #toast{background:#d9a441;color:#14110a}
     <button data-tab="inv">Inventory</button>
     <button data-tab="rr">Recharge Request</button>
     <button data-tab="td">Update Tempering Data</button>
+    <button data-tab="tdash">Tempering Dashboard</button>
     <button data-tab="products">Products</button>
     <button data-tab="customers">Customers</button>
     <button data-tab="acc">Account details</button>
@@ -579,7 +630,37 @@ function applyRemote(r) { // call after fetchAll, then set acct and db = load()
   r.invoices.forEach(i => { sent.inv[i.id] = JSON.stringify(i); });
   sent.hadCore = r.hadCore; lastPull = Date.now();
 }
+/* ---- Admin inventory shared with every user (read-only for users) ---- */
+let sharedDev = [], sentShare = '', sharedAt = 0, devImg = '';
+const DI = 'devimg:'; // device photo rows are kept in ib_docs
+function devAdded(d) { // date the device was added (older devices: taken from the id)
+  if (d.added) return d.added;
+  const t = idTime(d.id); if (!t || t < 1577836800000 || t > Date.now() + 864e5) return '';
+  const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+}
+const allDevs = () => { const own = new Set(db.devices.map(d => d.imei)); return db.devices.concat(sharedDev.filter(d => !own.has(d.imei))); };
+async function pubShare() { // Admin: publish own inventory so users can see it
+  if (!cur || cur.role !== 'admin' || !acct || acct.id !== cur.id) return;
+  try {
+    const list = db.devices.map(d => ({id: d.id, owner: cur.id, imei: d.imei, iccid: d.iccid || '', vehicle: d.vehicle || '', hasImg: !!d.hasImg, added: devAdded(d), expiry: d.expiry || ''}));
+    const str = JSON.stringify(list); if (str === sentShare) return;
+    const w = await sb.from('ib_docs').upsert({owner: cur.id, kind: 'devshare', data: {devices: list}, updated_at: new Date().toISOString()}, {onConflict: 'owner,kind'});
+    if (w.error) throw w.error; sentShare = str;
+  } catch (e) { console.error('devshare publish', e); }
+}
+async function loadShared(force) { // User: read the Admin inventory
+  if (!cur || cur.role !== 'user') { sharedDev = []; return; }
+  if (!force && Date.now() - sharedAt < 30000) return;
+  sharedAt = Date.now();
+  try {
+    const r = await sb.from('ib_docs').select('data').eq('kind', 'devshare').limit(1).maybeSingle();
+    const l = r.data && r.data.data && r.data.data.devices;
+    sharedDev = Array.isArray(l) ? l.map(d => Object.assign({}, d, {shared: true})) : [];
+  } catch (e) { sharedDev = []; }
+  if (tab === 'inv' && $('#dvRows')) { drawDevRows(); const st = $('#main .ivg'); if (st) st.outerHTML = devStatus(); }
+}
 function afterLoad() { // db is ready: remember what the server already has
+  if (cur && cur.role === 'admin') pubShare(); else loadShared(true);
   sent.core = sent.hadCore ? JSON.stringify(coreOf(db)) : '';
   dirty = false; syncFail = 0; setSync('ok', 'All changes saved');
   const o = acct.id; getSig(o).then(x => { if (acct && acct.id === o) lastSig = x; }).catch(() => {});
@@ -616,7 +697,7 @@ async function doSync() {
       if (r.error) throw r.error;
       part.forEach(id => { delete sent.inv[id]; });
     }
-    syncFail = 0;
+    syncFail = 0; pubShare();
     if (!dirty) { try { lastSig = await getSig(owner); } catch (e) { /* ignore */ } }
     setSync(dirty ? 'busy' : 'ok', dirty ? 'Saving…' : 'All changes saved');
   } catch (e) {
@@ -691,14 +772,14 @@ const lineAmt = it => (+it.qty || 0) * (+it.price || 0);
 
 /* ---------- navigation ---------- */
 let tab = 'dash';
-const TABS = ['dash', 'new', 'invoices', 'inv', 'rr', 'td', 'products', 'customers', 'acc', 'wa', 'settings', 'mdash', 'mtrucks', 'mtrips', 'users'];
+const TABS = ['dash', 'new', 'invoices', 'inv', 'rr', 'td', 'tdash', 'products', 'customers', 'acc', 'wa', 'settings', 'mdash', 'mtrucks', 'mtrips', 'users'];
 const MINE_TABS = ['mdash', 'mtrucks', 'mtrips'];
 const MODS = [['bill', 'IoT Bill'], ['mines', 'IoT Mines']];
 let curMod = 'bill';
 const modOf = t => MINE_TABS.includes(t) ? 'mines' : (t === 'users' ? '*' : 'bill');
 const hasMod = m => { if (!cur) return false; if (cur.role === 'admin') return true; const l = cur.perms && cur.perms._mods; return (Array.isArray(l) ? l : ['bill']).includes(m); };
 const ADMIN_ONLY = ['products', 'customers', 'acc', 'wa', 'settings', 'users']; // normal users see only: Dashboard, Create invoice, Invoice, Inventory, Recharge Request
-const PMAP = {acc: 'settings', wa: 'settings', rr: 'recharge'};
+const PMAP = {acc: 'settings', wa: 'settings', rr: 'recharge', tdash: 'td'};
 const NEWP = {addcust: 'customers', invadd: 'inv', invbulk: 'inv', recharge: 'new'}; // new rights follow the old right until Admin saves the account
 const pv = (m, k) => m[k] !== undefined || !NEWP[k] ? m[k] : m[NEWP[k]];
 const can = p => {
@@ -733,7 +814,7 @@ function go(t) {
   if (modOf(t) !== '*' && modOf(t) !== curMod) curMod = modOf(t);
   applyNav();
   document.querySelectorAll('aside button[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  ({new: renderNew, invoices: renderInvoices, products: renderProducts, customers: renderCustomers, settings: renderSettings, dash: renderDash, users: renderUsers, inv: renderInventory, rr: renderRR, td: renderTD, acc: renderAccount, wa: renderWa, mdash: renderMDash, mtrucks: renderMTrucks, mtrips: renderMTrips})[t]();
+  ({new: renderNew, invoices: renderInvoices, products: renderProducts, customers: renderCustomers, settings: renderSettings, dash: renderDash, users: renderUsers, inv: renderInventory, rr: renderRR, td: renderTD, tdash: renderTDash, acc: renderAccount, wa: renderWa, mdash: renderMDash, mtrucks: renderMTrucks, mtrips: renderMTrips})[t]();
   $('#brand').textContent = curMod === 'mines' ? 'IoT Mines' : (defBiz().name || 'IoT Bill');
   window.scrollTo(0, 0);
 }
@@ -1342,13 +1423,14 @@ function expState(d) {
   return n < 0 ? {k: 'dead', t: 'Expired'} : n <= 30 ? {k: 'soon', t: n === 0 ? 'Expires today' : n + ' day' + (n > 1 ? 's' : '') + ' left'} : {k: 'ok', t: 'Active'};
 }
 function devStatus() {
-  const c = {all: db.devices.length, ok: 0, soon: 0, dead: 0}, click = can('inv');
-  db.devices.forEach(d => { const k = expState(d.expiry).k; if (k) c[k]++; });
+  const c = {all: allDevs().length, ok: 0, soon: 0, dead: 0}, click = can('inv');
+  allDevs().forEach(d => { const k = expState(d.expiry).k; if (k) c[k]++; });
   const t = (k, l, n, cls) => `<div class="ivt ${cls} ${click ? 'click' : ''}" ${click ? `role="button" tabindex="0" onclick="openDev('${k}')" onkeydown="if (event.key === 'Enter') openDev('${k}')"` : ''}><div class="nm">${l}</div><div class="q">${n}</div></div>`;
   return '<div class="ivg">' + t('', 'All devices', c.all, '') + t('ok', 'Active', c.ok, '') + t('soon', 'Expiring in 30 days', c.soon, 'low') + t('dead', 'Expired', c.dead, 'out') + '</div>';
 }
 function openDev(f) { if (!can('inv')) return; devF = f; devQ = ''; editD = null; go('inv'); }
 function renderInventory() {
+  if (cur && cur.role === 'user') loadShared();
   const d = db.devices.find(x => x.id === editD) || {imei: '', vehicle: '', name: '', phone: '', expiry: '', iccid: '', plan: ''};
   $('#main').innerHTML = `<h2>Inventory</h2>
     <div class="card">${devStatus()}</div>
@@ -1356,54 +1438,85 @@ function renderInventory() {
       <div class="grid">
         <div><label for="dv1">IMEI</label><input id="dv1" inputmode="numeric" value="${esc(d.imei)}" placeholder="Enter IMEI"></div>
         <div><label for="dv2">Vehicle number</label><input id="dv2" value="${esc(d.vehicle)}" placeholder="e.g. BR01AB1234" style="text-transform:uppercase"></div>
-        <div><label for="dv3">Name</label><input id="dv3" value="${esc(d.name)}" placeholder="Customer / owner name"></div>
-        <div><label for="dv4">Connect number</label><input id="dv4" inputmode="tel" value="${esc(d.phone)}" placeholder="SIM / mobile number"></div>
-        <div><label for="dv5">Vehicle expiry</label><input id="dv5" type="date" value="${esc(d.expiry)}"></div>
         <div><label for="dv6">SIM ICCID number</label><input id="dv6" inputmode="numeric" value="${esc(d.iccid || '')}" placeholder="19 or 20 digits"></div>
-        <div><label for="dv7">Recharge plan</label><select id="dv7"><option value="">Not set</option>${PLANS.map(x => `<option ${d.plan === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+        <div><label for="dv8">Device photo ${editD && d.hasImg ? '(already added, choose only to replace)' : '(required)'}</label><input id="dv8" type="file" accept="image/*" onchange="devPickImg(this.files[0])"></div>
       </div>
+      <img id="dv-prev" alt="Device photo" ${devImg ? `src="${devImg}"` : 'hidden'} style="max-width:180px;max-height:140px;margin-top:10px;border:1px solid var(--line);border-radius:8px">
       <div class="row-actions" style="margin-top:12px"><button class="btn" onclick="saveDevice()">${editD ? 'Update device' : 'Add device'}</button>${editD ? '<button class="ghost" onclick="editD = null; renderInventory()">Cancel</button>' : ''}</div></div>` : ''}
     ${can('invbulk') ? `<div class="card"><h3>Bulk upload</h3>
-      <p style="margin-top:0;color:var(--muted)">Upload an Excel (.xlsx, .xls) or CSV file with the columns <b>IMEI</b>, <b>Vehicle number</b>, <b>Name</b>, <b>Connect number</b>, <b>Vehicle expiry</b> (date as DD-MM-YYYY), and optionally <b>SIM ICCID</b> and <b>Recharge plan</b>. Format the IMEI and ICCID columns as Text in Excel.</p>
+      <p style="margin-top:0;color:var(--muted)">Upload an Excel (.xlsx, .xls) or CSV file with the columns <b>IMEI</b>, <b>Vehicle number</b> and <b>SIM ICCID</b>. Format the IMEI and ICCID columns as Text in Excel. Devices added by bulk upload have no photo.</p>
       <div class="grid">
         <div><label for="dvf">Excel / CSV file</label><input id="dvf" type="file" accept=".xlsx,.xls,.csv,.txt" onchange="importDevices(this.files[0]); this.value = ''"></div>
         <div><label for="dvm">If the IMEI already exists</label><select id="dvm"><option value="skip">Skip it</option><option value="update">Update its details</option></select></div>
       </div>
       <div class="row-actions" style="margin-top:12px"><button class="ghost" onclick="downloadTemplate()">Download Excel template</button></div></div>` : ''}
     <div class="card"><div class="bar"><h3 style="margin:0">All devices</h3>
-      <div class="row-actions"><input style="max-width:250px" placeholder="Search IMEI, ICCID, vehicle, name, number" value="${esc(devQ)}" oninput="devQ = this.value; drawDevRows()" aria-label="Search devices">
+      <div class="row-actions"><input style="max-width:250px" placeholder="Search IMEI, ICCID, vehicle" value="${esc(devQ)}" oninput="devQ = this.value; drawDevRows()" aria-label="Search devices">
         <select style="width:auto" onchange="devF = this.value; drawDevRows()" aria-label="Filter">${[['', 'All'], ['ok', 'Active'], ['soon', 'Expiring soon'], ['dead', 'Expired']].map(([v, l]) => `<option value="${v}" ${devF === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
         <button class="ghost" onclick="exportDevices()">Download list</button></div></div>
-      <div class="scroll"><table><thead><tr><th>IMEI</th><th>SIM ICCID</th><th>Vehicle number</th><th>Name</th><th>Connect number</th><th>Plan</th><th>Vehicle expiry</th><th></th></tr></thead><tbody id="dvRows"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>IMEI</th><th>SIM ICCID</th><th>Vehicle number</th><th>Added on</th><th></th></tr></thead><tbody id="dvRows"></tbody></table></div>
       <div class="small" id="dvCount" style="color:var(--muted);margin-top:8px"></div></div>`;
   drawDevRows();
 }
 function drawDevRows() {
   const q = devQ.trim().toLowerCase();
-  const list = db.devices.filter(d => (!devF || expState(d.expiry).k === devF) && (!q || [d.imei, d.iccid, d.vehicle, d.name, d.phone].some(v => String(v || '').toLowerCase().includes(q))));
-  $('#dvRows').innerHTML = list.length ? list.slice(0, 300).map(d => { const st = expState(d.expiry);
-    return `<tr><td>${esc(d.imei)}</td><td>${esc(d.iccid || '')}</td><td><b>${esc(d.vehicle)}</b></td><td>${esc(d.name)}</td><td>${esc(d.phone)}</td><td>${esc(d.plan || '')}</td><td>${d.expiry ? fmtD(d.expiry) + ' ' : ''}<span class="ex ${st.k}">${st.t}</span></td>
-      <td><div class="row-actions">${can('invadd') ? `<button class="ghost" onclick="editDevice('${d.id}')">Edit</button>` : ''}${can('delete') ? `<button class="ghost danger" onclick="delDevice('${d.id}')">Delete</button>` : ''}</div></td></tr>`; }).join('')
-    : '<tr><td colspan="8" class="empty">No devices here yet.</td></tr>';
-  $('#dvCount').textContent = db.devices.length ? 'Showing ' + Math.min(list.length, 300) + ' of ' + list.length + ' device(s)' + (list.length > 300 ? '. Use search to narrow down.' : '') : '';
+  const list = allDevs().filter(d => (!devF || expState(d.expiry).k === devF) && (!q || [d.imei, d.iccid, d.vehicle].some(v => String(v || '').toLowerCase().includes(q))));
+  $('#dvRows').innerHTML = list.length ? list.slice(0, 300).map(d => {
+    return `<tr><td>${esc(d.imei)}</td><td>${esc(d.iccid || '')}</td><td><b>${esc(d.vehicle)}</b></td><td>${esc(fmtD(devAdded(d)))}</td>
+      <td><div class="row-actions">${d.hasImg ? `<button class="ghost" onclick="openDevImg('${d.id}')">Photo</button>` : '<span class="small" style="color:var(--muted)">No photo</span>'}${d.shared ? '<span class="small" style="color:var(--muted)">Admin list</span>' : ''}${!d.shared && can('invadd') ? `<button class="ghost" onclick="editDevice('${d.id}')">Edit</button>` : ''}${!d.shared && can('delete') ? `<button class="ghost danger" onclick="delDevice('${d.id}')">Delete</button>` : ''}</div></td></tr>`; }).join('')
+    : '<tr><td colspan="5" class="empty">No devices here yet.</td></tr>';
+  $('#dvCount').textContent = allDevs().length ? 'Showing ' + Math.min(list.length, 300) + ' of ' + list.length + ' device(s)' + (list.length > 300 ? '. Use search to narrow down.' : '') : '';
 }
 function editDevice(id) { if (!can('invadd')) return; editD = id; renderInventory(); window.scrollTo(0, 0); }
-function saveDevice() {
-  if (!can('invadd')) return;
+async function devPickImg(file) {
+  if (!file) return;
+  const im = await readImg(file);
+  if (!im) { toast('This image could not be read. Try another photo.'); devImg = ''; const pv0 = $('#dv-prev'); if (pv0) pv0.hidden = true; return; }
+  const k = Math.min(1, 1000 / Math.max(im.width, im.height)), sc = document.createElement('canvas');
+  sc.width = Math.round(im.width * k); sc.height = Math.round(im.height * k);
+  sc.getContext('2d').drawImage(im, 0, 0, sc.width, sc.height);
+  devImg = sc.toDataURL('image/jpeg', 0.7);
+  const pv = $('#dv-prev'); if (pv) { pv.src = devImg; pv.hidden = false; }
+}
+let devSaving = false;
+async function saveDevice() {
+  if (!can('invadd') || devSaving) return;
   const imei = $('#dv1').value.trim().replace(/\s+/g, '');
   if (!okImei(imei)) { toast('Enter a valid IMEI (8 to 20 digits).'); return; }
   if (db.devices.some(x => x.imei === imei && x.id !== editD)) { toast('This IMEI is already in inventory.'); return; }
   const iccid = $('#dv6').value.trim().replace(/\s+/g, '');
   if (iccid && !/^\d{18,22}$/.test(iccid)) { toast('SIM ICCID must be 18 to 22 digits.'); return; }
-  const data = {imei, vehicle: normVeh($('#dv2').value), name: $('#dv3').value.trim(), phone: $('#dv4').value.trim(), expiry: $('#dv5').value, iccid, plan: $('#dv7').value};
-  const was = editD;
-  if (was) Object.assign(db.devices.find(x => x.id === was), data); else db.devices.unshift(Object.assign({id: uid()}, data));
-  editD = null; save(); toast(was ? 'Device updated' : 'Device added'); renderInventory();
+  const was = editD, old = was ? db.devices.find(x => x.id === was) : null;
+  if (!devImg && !(old && old.hasImg)) { toast('Device photo is required. Please add the photo.'); return; }
+  const data = {imei, vehicle: normVeh($('#dv2').value), iccid};
+  const id = was || uid();
+  devSaving = true;
+  try {
+    if (devImg) {
+      const w = await sb.from('ib_docs').upsert({owner: acct.id, kind: DI + id, data: {img: devImg}, updated_at: new Date().toISOString()}, {onConflict: 'owner,kind'});
+      if (w.error) throw w.error;
+      data.hasImg = true;
+    }
+  } catch (e) { console.error(e); devSaving = false; toast('Photo could not be saved: ' + errMsg(e)); return; }
+  devSaving = false;
+  if (was) Object.assign(old, data); else db.devices.unshift(Object.assign({id, added: today()}, data));
+  editD = null; devImg = ''; save(); toast(was ? 'Device updated' : 'Device added'); renderInventory(); pubShare();
+}
+async function openDevImg(id) {
+  const d = allDevs().find(x => x.id === id); if (!d) return;
+  try {
+    const w = await sb.from('ib_docs').select('data').eq('owner', d.shared ? d.owner : acct.id).eq('kind', DI + id).maybeSingle();
+    if (w.error) throw w.error;
+    if (!w.data) { toast('No photo found.'); return; }
+    $('#paybox').innerHTML = `<h3>Device photo</h3><div class="small" style="color:var(--muted);margin-bottom:10px">${esc(d.vehicle || '')} · IMEI ${esc(d.imei)}</div><img src="${w.data.data.img}" alt="Device" style="max-width:100%;border:1px solid var(--line);border-radius:8px"><div style="margin-top:14px"><button class="ghost" onclick="closePay()">Close</button></div>`;
+    $('#pay').hidden = false;
+  } catch (e) { console.error(e); toast('Could not open the photo: ' + errMsg(e)); }
 }
 function delDevice(id) {
   if (!can('delete')) return;
   const d = db.devices.find(x => x.id === id); if (!d || !confirm('Delete device ' + d.imei + '?')) return;
-  db.devices = db.devices.filter(x => x.id !== id); save(); renderInventory();
+  db.devices = db.devices.filter(x => x.id !== id); save(); renderInventory(); pubShare();
+  if (d.hasImg) sb.from('ib_docs').delete().eq('owner', acct.id).eq('kind', DI + id).then(() => {}, () => {});
 }
 const toISO = v => {
   if (v instanceof Date) return isNaN(v) ? '' : v.getFullYear() + '-' + p2(v.getMonth() + 1) + '-' + p2(v.getDate());
@@ -1449,11 +1562,11 @@ async function saveSheet(rows, base) {
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 }
-const DEV_HEAD = ['IMEI', 'Vehicle number', 'Name', 'Connect number', 'Vehicle expiry', 'SIM ICCID', 'Recharge plan'];
+const DEV_HEAD = ['IMEI', 'Vehicle number', 'SIM ICCID'];
 function downloadTemplate() { saveSheet([DEV_HEAD], 'inventory-template'); }
 function exportDevices() {
   if (!db.devices.length) { toast('No devices to download.'); return; }
-  saveSheet([DEV_HEAD].concat(db.devices.map(d => [d.imei, d.vehicle, d.name, d.phone, fmtD(d.expiry), d.iccid || '', d.plan || ''])), 'inventory-' + today());
+  saveSheet([DEV_HEAD].concat(db.devices.map(d => [d.imei, d.vehicle, d.iccid || ''])), 'inventory-' + today());
 }
 async function importDevices(file) {
   if (!file || !can('invbulk')) return;
@@ -1466,8 +1579,8 @@ async function importDevices(file) {
   if (!rows.length) { toast('The file is empty.'); return; }
   const h = rows[0].map(c => String(c).toLowerCase()), used = new Set();
   const col = re => { const k = h.findIndex((c, j) => !used.has(j) && re.test(c)); if (k >= 0) used.add(k); return k; };
-  let ci = {imei: col(/imei/), ic: col(/iccid/), pl: col(/plan/), exp: col(/expir|valid|due/), veh: col(/vehicle|reg|plate/), ph: col(/connect|sim|mobile|phone|contact/), nm: col(/name|owner|customer|device/)};
-  const head = ci.imei >= 0; if (!head) ci = {imei: 0, veh: 1, nm: 2, ph: 3, exp: 4, ic: 5, pl: 6};
+  let ci = {imei: col(/imei/), ic: col(/iccid/), veh: col(/vehicle|reg|plate/)};
+  const head = ci.imei >= 0; if (!head) ci = {imei: 0, veh: 1, ic: 2};
   const get = (r, k) => k < 0 || r[k] == null ? '' : r[k];
   const have = new Map(db.devices.map(d => [d.imei, d])), seen = new Set(), fresh = [], upd = [], mode = $('#dvm') ? $('#dvm').value : 'skip';
   let dup = 0, bad = 0, nodate = 0;
@@ -1476,10 +1589,9 @@ async function importDevices(file) {
     if (!okImei(imei)) { bad++; return; }
     if (seen.has(imei)) { dup++; return; }
     seen.add(imei);
-    const ex = get(r, ci.exp), expiry = toISO(ex); if (String(ex).trim() && !expiry) nodate++;
-    const data = {imei, vehicle: normVeh(get(r, ci.veh)), name: String(get(r, ci.nm)).trim(), phone: String(get(r, ci.ph)).trim(), expiry, iccid: String(get(r, ci.ic)).replace(/\D/g, ''), plan: String(get(r, ci.pl)).trim()};
+    const data = {imei, vehicle: normVeh(get(r, ci.veh)), iccid: String(get(r, ci.ic)).replace(/\D/g, '')};
     const o = have.get(imei);
-    if (!o) fresh.push(Object.assign({id: uid() + fresh.length}, data)); else if (mode === 'update') upd.push([o, data]); else dup++;
+    if (!o) fresh.push(Object.assign({id: uid() + fresh.length, added: today()}, data)); else if (mode === 'update') upd.push([o, data]); else dup++;
   });
   if (!fresh.length && !upd.length) { toast('Nothing to add. ' + dup + ' already exist, ' + bad + ' row(s) have no valid IMEI.'); return; }
   if (!confirm(fresh.length + ' new device(s)' + (upd.length ? ' and ' + upd.length + ' update(s)' : '') + ' found in the file.' + (dup ? '\n' + dup + ' repeated / existing IMEI skipped.' : '') + (bad ? '\n' + bad + ' row(s) skipped: IMEI missing or not valid.' : '') + (nodate ? '\n' + nodate + ' expiry date(s) not understood and left blank.' : '') + '\n\nContinue?')) return;
@@ -2219,15 +2331,10 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && cu
 
 /* ---------- update tempering data ---------- */
 /* Same packet, CRC32 and packet counting as the "TCP Continuous Client" page. */
-const TD_TPL = "$DP,{VENDOR},2.0.4,NR,01,L,{IMEI},0000,1,{DATE},{TIME},{LAT},{NS},{LON},{EW},{SPEED},{COURSE},45,265.5,0.60,0.40,airtel,0,1,25.6,4.0,0,C,29,404,97,06BC,3014,31,06BC,8E3C,31,06BC,8E1E,31,06BC,6E01,31,06BC,585A,0000,00,0,85091.887,0,0,{SEQ},(),{CRC},{VEH}*";
+const TD_TPL = "$DP,TNOWTN,2.0.8,NR,01,L,{IMEI},0000,1,{DATE},{TIME},{LAT},{NS},{LON},{EW},{SPD},{HDG},45,265.5,0.60,0.40,airtel,0,1,25.6,4.0,0,O,29,404,97,06BC,3014,31,06BC,8E3C,31,06BC,8E1E,31,06BC,6E01,31,06BC,585A,0000,00,0,85091.887,0,0,{SEQ},(),{CRC}*";
 const TD_DEF = {ip: '154.210.168.75', port: '4002', lat: '30.0098235', lon: '77.5719748', url: 'https://xudvdqopdntcgnwzkiny.supabase.co/functions/v1/send'};
 const TD_EVERY = 10; // seconds between two packets
 const TDV = 'tdveh:'; // one row per vehicle, kept in ib_docs
-/* Company -> vendor id, shown as a top dropdown; whichever is selected, its vendor id is sent in the packet */
-const TD_VENDORS = [['tracknow', 'TNOWTN'], ['WATSOO', 'PT4G'], ['tracksamart', 'TRAXINA'], ['autobit', 'TETS']];
-/* Lat / Lon used for a vehicle record when the user leaves them empty */
-const TD_FORM_DEF = {lat: '24.57649030', lon: '84.95734820'};
-let tdVendor = (() => { try { const s = localStorage.getItem('tdVendor'); return (s && TD_VENDORS.some(v => v[1] === s)) ? s : TD_VENDORS[0][1]; } catch (e) { return TD_VENDORS[0][1]; } })();
 let tdVeh = [], tdSel = '', tdAdminCfg = null, tdRun = false, tdTimer = null, tdSent = 0, tdBusy = false, tdJob = null, tdPkt = '';
 let tdMsg = {t: 'Result will appear here', s: ''};
 
@@ -2255,33 +2362,12 @@ async function tdFreshUser() { // user: pick up the newest IP / port the Admin s
 }
 
 /* packet */
-function tdPacket(imei, lat, lon, seq, vendor, speed, course, veh) {
+function tdPacket(imei, lat, lon, seq, spd, hdg) {
   const d = new Date(), z = n => String(n).padStart(2, '0');
-  const v = {VENDOR: vendor || tdVendor || TD_VENDORS[0][1], IMEI: imei, DATE: z(d.getUTCDate()) + z(d.getUTCMonth() + 1) + d.getUTCFullYear(), TIME: z(d.getUTCHours()) + z(d.getUTCMinutes()) + z(d.getUTCSeconds()),
-    LAT: Math.abs(lat).toFixed(8), NS: lat < 0 ? 'S' : 'N', LON: Math.abs(lon).toFixed(8), EW: lon < 0 ? 'W' : 'E',
-    SPEED: Math.max(0, +speed || 0).toFixed(1), COURSE: (((+course || 0) % 360 + 360) % 360).toFixed(1),
-    SEQ: String(seq % 1000000).padStart(6, '0'), VEH: (veh || 'NA')};
+  const v = {IMEI: imei, DATE: z(d.getUTCDate()) + z(d.getUTCMonth() + 1) + d.getUTCFullYear(), TIME: z(d.getUTCHours()) + z(d.getUTCMinutes()) + z(d.getUTCSeconds()),
+    LAT: Math.abs(lat).toFixed(8), NS: lat < 0 ? 'S' : 'N', LON: Math.abs(lon).toFixed(8), EW: lon < 0 ? 'W' : 'E', SPD: (+spd || 0).toFixed(1), HDG: (((+hdg || 0) % 360 + 360) % 360).toFixed(2), SEQ: String(seq % 1000000).padStart(6, '0')};
   let p = TD_TPL; Object.keys(v).forEach(k => { p = p.replace('{' + k + '}', v[k]); });
   return p.replace('{CRC}', tdCrc(p.slice(0, p.indexOf('{CRC}'))));
-}
-/* moving-vehicle simulation: speed changes like real driving (accelerate/brake, turn a bit),
-   and lat/lon are pushed forward from the current speed+course since the last packet */
-function tdStepMove(j) {
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  j.speed = Math.min(90, Math.max(0, (Number.isFinite(j.speed) ? j.speed : 0) + rnd(-6, 8)));
-  j.course = (((Number.isFinite(j.course) ? j.course : 0) + rnd(-12, 12)) % 360 + 360) % 360;
-  const distKm = (j.speed * TD_EVERY) / 3600; // distance covered in the gap between two packets
-  if (distKm <= 0) return;
-  const rad = Math.PI / 180, R = 6371, brg = j.course * rad, dByR = distKm / R;
-  const lat1 = (j.lat || 0) * rad;
-  const lat2 = Math.asin(Math.sin(lat1) * Math.cos(dByR) + Math.cos(lat1) * Math.sin(dByR) * Math.cos(brg));
-  const lon2 = ((j.lon || 0) * rad) + Math.atan2(Math.sin(brg) * Math.sin(dByR) * Math.cos(lat1), Math.cos(dByR) - Math.sin(lat1) * Math.sin(lat2));
-  j.lat = lat2 / rad; j.lon = lon2 / rad;
-}
-function tdVendorChange(val) {
-  if (!TD_VENDORS.some(v => v[1] === val)) return;
-  tdVendor = val;
-  try { localStorage.setItem('tdVendor', val); } catch (e) { /* ignore */ }
 }
 function tdLatPaste(e) { // allow pasting "lat, lon" into Lat
   const m = e.value.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
@@ -2298,11 +2384,10 @@ async function renderTD() {
   $('#main').innerHTML = `<div class="bar"><h2 style="margin:0">Update Tempering Data</h2><button class="ghost" onclick="tdLoad()">Refresh</button></div>
   <div class="tdp"><div class="td-layout">
     <div class="glass"><div class="stack">
-      <div class="f"><label for="td-vendor">Company</label><select id="td-vendor" data-lock onchange="tdVendorChange(this.value)">${TD_VENDORS.map(([label, id]) => `<option value="${id}" ${tdVendor === id ? 'selected' : ''}>${esc(label)}</option>`).join('')}</select></div>
       ${fld('td-imei', 'IMEI', tdJob ? tdJob.imei : '', `inputmode="numeric" maxlength="15" placeholder="15 digit IMEI" data-lock onkeydown="if (event.key === 'Enter') tdStart()"`)}
-      ${fld('td-veh', 'Vehicle No', tdJob ? tdJob.veh || '' : '', `placeholder="e.g. UP79AT4176" style="text-transform:uppercase" onkeydown="if (event.key === 'Enter') tdCheckBtn()"`)}
-      <div class="two">${fld('tp-lat', 'Lat', c.lat, `inputmode="decimal" placeholder="e.g. 24.5764903" data-lock oninput="tdLatPaste(this)"`)}${fld('tp-lon', 'Long', c.lon, `inputmode="decimal" placeholder="e.g. 84.9573482" data-lock`)}</div>
-      ${adm ? `${fld('tp-ip', 'Server IP', c.ip, 'data-lock')}
+      ${fld('td-veh', 'Vehicle No', tdJob ? tdJob.veh || '' : '', `placeholder="e.g. UP79AT4176" style="text-transform:uppercase" oninput="tdVehFill(this.value)" onkeydown="if (event.key === 'Enter') tdCheckBtn()"`)}
+      ${adm ? `<div class="two">${fld('tp-lat', 'Lat', c.lat, `inputmode="decimal" data-lock oninput="tdLatPaste(this)"`)}${fld('tp-lon', 'Lon', c.lon, `inputmode="decimal" data-lock`)}</div>
+      ${fld('tp-ip', 'Server IP', c.ip, 'data-lock')}
       ${fld('tp-port', 'Port', c.port, `inputmode="numeric" data-lock`)}
       ${fld('tp-url', 'Send address (Supabase function)', c.url, 'data-lock')}` : ''}
       <div class="btns"><button class="tbtn" id="td-start" onclick="tdStart()">START LOOP</button><button class="tbtn" id="td-stop" onclick="tdStop()" disabled>STOP</button></div>
@@ -2313,6 +2398,8 @@ async function renderTD() {
       <div class="status"><h3><i class="dot" id="td-dot"></i>Status:</h3><div id="td-msg"></div>${adm ? '<div id="td-pk"></div>' : ''}</div>
       <div class="db-section glass">
         <div class="db-head"><h2>Vehicle Database</h2><div class="pills"><button class="pill edt" onclick="tdVltdAll()">Check all status</button><button class="pill add" onclick="tdForm()">+ Add Record</button></div></div>
+        <div class="fbar">${adm ? `<div style="flex:0 0 auto;min-width:0"><label style="display:flex;gap:6px;align-items:center;margin:0 0 12px;cursor:pointer"><input type="checkbox" style="width:auto;height:auto" ${tdShowPaid ? 'checked' : ''} onchange="tdTogglePaid(this.checked)">Show Done records</label></div>` : ''}</div>
+        <div class="fcnt" id="td-dcnt"></div>
         <div class="tw"><table><thead><tr><th>Serial no</th>${adm ? '<th>User</th>' : ''}<th>Vehicle Number</th><th>IMEI</th><th>count of packets send</th><th>Last updated</th><th>VLTD status</th><th>Payment status</th><th>action</th></tr></thead>
           <tbody id="td-db"><tr><td colspan="${adm ? 9 : 8}" class="empty">Loading…</td></tr></tbody></table></div>
       </div>
@@ -2321,6 +2408,22 @@ async function renderTD() {
   tdStatus(tdMsg.t, tdMsg.s);
   const pk = $('#td-pk'); if (pk) pk.textContent = tdPkt;
   tdUI(); tdLoad();
+}
+/* vehicle number typed -> IMEI of the same vehicle (from the Vehicle Database / Report) is filled in automatically */
+let tdAutoImei = '';
+function tdVehFill(v) {
+  if (tdRun) return;
+  const im = $('#td-imei'); if (!im) return;
+  const n = normVeh(v);
+  const hit = n ? tdVeh.filter(x => x.imei && normVeh(x.vehicle) === n)
+    .sort((a, b) => String(b.updated || b.last || b.created || '').localeCompare(String(a.updated || a.last || a.created || '')))[0] : null;
+  // not in Vehicle Database -> look in IMEI Inventory (All devices)
+  const inv = !hit && n ? allDevs().find(x => x.imei && normVeh(x.vehicle) === n) : null;
+  if (hit) {
+    if (!im.value.trim() || im.value === tdAutoImei) { im.value = hit.imei; tdAutoImei = hit.imei; tdSel = hit.owner + '/' + hit.id; tdDraw(); }
+  } else if (inv) {
+    if (!im.value.trim() || im.value === tdAutoImei) { im.value = inv.imei; tdAutoImei = inv.imei; tdSel = ''; tdDraw(); }
+  } else if (tdAutoImei && im.value === tdAutoImei) { im.value = ''; tdAutoImei = ''; tdSel = ''; tdDraw(); }
 }
 function tdStatus(t, s) {
   tdMsg = {t, s: s || ''};
@@ -2355,7 +2458,7 @@ async function tdLoad() {
 function tdDraw() {
   const tb = $('#td-db'); if (!tb || tab !== 'td') return;
   const adm = cur.role === 'admin', del = adm; // delete: only super admin
-  tb.innerHTML = tdVeh.length ? tdVeh.map((v, i) => `<tr class="${tdSel === v.owner + '/' + v.id ? 'sel' : ''}" onclick="tdSelect('${v.owner}', '${v.id}')">
+  const list = tdFiltered(); tdFBar(); tb.innerHTML = list.length ? list.map((v, i) => `<tr class="${tdSel === v.owner + '/' + v.id ? 'sel' : ''}" onclick="tdSelect('${v.owner}', '${v.id}')">
     <td>${i + 1}</td>${adm ? `<td>${esc(v.by || '')}<div class="small" style="color:var(--muted)">${esc(v.user || '')}</div></td>` : ''}
     <td><b>${esc(v.vehicle || '—')}</b></td><td><code>${esc(v.imei)}</code></td><td><span class="cnt">${+v.count || 0}</span></td>
     <td>${esc(tdFmtDT(v.updated || v.last || v.created))}</td>
@@ -2363,9 +2466,8 @@ function tdDraw() {
       <div style="margin-top:4px"><button class="pill edt" id="vs-${v.owner}-${v.id}" onclick="event.stopPropagation(); tdVltdCheck('${v.owner}', '${v.id}')">Check</button></div></td>
     <td>${tdPaySel(v)}</td>
     <td><div class="pills"><button class="pill sel" onclick="event.stopPropagation(); tdSelect('${v.owner}', '${v.id}')">Select</button>
-      <button class="pill edt" onclick="event.stopPropagation(); tdForm('${v.owner}', '${v.id}')">Edit</button>
       ${del ? `<button class="pill del" onclick="event.stopPropagation(); tdDelete('${v.owner}', '${v.id}')">Delete</button>` : ''}</div></td></tr>`).join('')
-    : `<tr><td colspan="${adm ? 9 : 8}" class="empty">No vehicles yet. Add a record or press START LOOP.</td></tr>`;
+    : `<tr><td colspan="${adm ? 9 : 8}" class="empty">${tdDate ? 'No vehicle was updated on this date.' : 'No vehicles yet. Add a record or press START LOOP.'}</td></tr>`;
 }
 const TD_PAY = [['Pending', 'p-pending'], ['Done', 'p-done'], ['Bill Done', 'p-bill']];
 const tdPayCls = x => (TD_PAY.find(p => p[0] === x) || TD_PAY[0])[1];
@@ -2379,7 +2481,7 @@ async function tdPay(o, id, el) {
   const r = tdFind(o, id); if (!r) return;
   const old = r.pay || 'Pending', val = el.value;
   r.pay = val; el.className = 'paysel ' + tdPayCls(val);
-  try { await tdSaveRec(r, true); toast('Payment status: ' + val); }
+  try { await tdSaveRec(r, true); toast('Payment status: ' + val); tdDraw(); }
   catch (e) { console.error(e); r.pay = old; el.value = old; el.className = 'paysel ' + tdPayCls(old); toast('Could not save: ' + errMsg(e)); }
 }
 function tdSelect(o, id) {
@@ -2388,41 +2490,39 @@ function tdSelect(o, id) {
   tdSel = o + '/' + id;
   $('#td-imei').value = v.imei;
   $('#td-veh').value = v.vehicle || '';
-  if (v.lat && $('#tp-lat')) $('#tp-lat').value = v.lat; if (v.lon && $('#tp-lon')) $('#tp-lon').value = v.lon;
+  if (cur.role === 'admin') { if (v.lat && $('#tp-lat')) $('#tp-lat').value = v.lat; if (v.lon && $('#tp-lon')) $('#tp-lon').value = v.lon; }
   tdDraw();
 }
 function tdForm(o, id) {
-  const v = id ? tdFind(o, id) : null;
+  const v = id ? tdFind(o, id) : null, adm = cur.role === 'admin', c = tdCfg();
   if (id && !v) return;
   $('#paybox').innerHTML = `<h3>${v ? 'Edit Vehicle Record' : 'Add Vehicle Record'}</h3>
     <div class="grid" style="grid-template-columns:1fr">
       <div><label for="tm-veh">Vehicle number</label><input id="tm-veh" placeholder="e.g. UP79AT4176" style="text-transform:uppercase" value="${esc(v ? v.vehicle || '' : '')}" autocomplete="off"></div>
       <div><label for="tm-imei">IMEI (15 digits)</label><input id="tm-imei" inputmode="numeric" maxlength="15" value="${esc(v ? v.imei : '')}" autocomplete="off"></div>
-      <div class="grid" style="grid-template-columns:1fr 1fr"><div><label for="tm-lat">Lat (optional)</label><input id="tm-lat" inputmode="decimal" placeholder="Auto: ${TD_FORM_DEF.lat}" value="${esc(v && v.lat ? v.lat : '')}"></div><div><label for="tm-lon">Lon (optional)</label><input id="tm-lon" inputmode="decimal" placeholder="Auto: ${TD_FORM_DEF.lon}" value="${esc(v && v.lon ? v.lon : '')}"></div></div>
+      ${adm ? `<div class="grid" style="grid-template-columns:1fr 1fr"><div><label for="tm-lat">Lat</label><input id="tm-lat" value="${esc(v && v.lat ? v.lat : c.lat)}"></div><div><label for="tm-lon">Lon</label><input id="tm-lon" value="${esc(v && v.lon ? v.lon : c.lon)}"></div></div>` : ''}
     </div>
     <div class="row-actions" style="margin-top:14px"><button class="btn" onclick="tdFormSave('${o || ''}', '${id || ''}')">Save Record</button><button class="ghost" onclick="closePay()">Cancel</button></div>`;
   $('#pay').hidden = false;
 }
 async function tdFormSave(o, id) {
-  const imei = $('#tm-imei').value.replace(/\s+/g, '');
+  const imei = $('#tm-imei').value.replace(/\s+/g, ''), adm = cur.role === 'admin', c = tdCfg();
   if (!/^\d{15}$/.test(imei)) { toast('IMEI must be exactly 15 digits.'); return; }
   const veh = normVeh($('#tm-veh').value);
   if (!veh) { toast('Enter the vehicle number.'); return; }
-  const latRaw = $('#tm-lat') ? $('#tm-lat').value.trim() : '', lonRaw = $('#tm-lon') ? $('#tm-lon').value.trim() : '';
-  if (latRaw && !Number.isFinite(parseFloat(latRaw))) { toast('Lat must be a number.'); return; }
-  if (lonRaw && !Number.isFinite(parseFloat(lonRaw))) { toast('Lon must be a number.'); return; }
-  const lat = latRaw || TD_FORM_DEF.lat, lon = lonRaw || TD_FORM_DEF.lon; // auto lat/lon when left empty
+  const lat = adm && $('#tm-lat') ? $('#tm-lat').value.trim() : '', lon = adm && $('#tm-lon') ? $('#tm-lon').value.trim() : '';
+  if (adm && (!Number.isFinite(parseFloat(lat)) || !Number.isFinite(parseFloat(lon)))) { toast('Lat and Lon must be numbers.'); return; }
   try {
     if (id) {
       const r = tdFind(o, id); if (!r) return;
       if (tdVeh.some(x => x.owner === r.owner && x.imei === imei && x.id !== id)) { toast('This IMEI is already in the list.'); return; }
       const old = {imei: r.imei, lat: r.lat, lon: r.lon, vehicle: r.vehicle};
       if (r.vehicle !== veh) { r.vltd = ''; r.vltdAt = ''; }
-      r.imei = imei; r.vehicle = veh; r.lat = lat; r.lon = lon;
+      r.imei = imei; r.vehicle = veh; if (adm) { r.lat = lat; r.lon = lon; }
       try { await tdSaveRec(r); } catch (e) { Object.assign(r, old); throw e; }
     } else {
       if (tdVeh.some(x => x.owner === cur.id && x.imei === imei)) { toast('This IMEI is already in the list.'); return; }
-      const r = {id: uid(), owner: cur.id, imei, vehicle: veh, vltd: '', vltdAt: '', pay: 'Pending', lat, lon, count: 0, by: cur.name || cur.username, user: cur.username, created: new Date().toISOString()};
+      const r = {id: uid(), owner: cur.id, imei, vehicle: veh, vltd: '', vltdAt: '', pay: 'Pending', lat: adm ? lat : c.lat, lon: adm ? lon : c.lon, count: 0, by: cur.name || cur.username, user: cur.username, created: new Date().toISOString()};
       await tdSaveRec(r); tdVeh.push(r);
     }
     closePay(); toast('Record saved'); tdDraw();
@@ -2460,6 +2560,20 @@ async function tdVltdCheck(o, id, quiet) {
     return false;
   }
 }
+/* IMEI / vehicle already in Inventory or Tempering Dashboard -> it is NOT added to the Vehicle Database; only new ones are added */
+function tdKnown(imei, veh) {
+  const n = normVeh(veh);
+  return allDevs().some(d => d.imei === imei || (n && normVeh(d.vehicle) === n))
+    || tdVeh.some(v => v.imei === imei || (n && normVeh(v.vehicle) === n));
+}
+async function tdVltdRaw(veh) { // status check without a saved record
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
+  try {
+    const res = await fetch(TD_VLTD, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({vehicle: veh}), signal: ctl.signal});
+    const j = await res.json(); if (!j || !j.ok) throw new Error((j && j.error) || 'Status not found');
+    return /^active$/i.test(String(j.status).trim()) ? 'Active' : 'Inactive';
+  } finally { clearTimeout(t); }
+}
 /* "CHECK VEHICLE STATUS" button: IMEI + vehicle number typed on the left, saved in the list, then status is checked */
 async function tdCheckBtn() {
   if (!cur || !can('td')) return;
@@ -2469,6 +2583,12 @@ async function tdCheckBtn() {
   const btn = $('#td-chk'); if (btn) btn.disabled = true;
   try {
     let rec = (tdSel && tdVeh.find(v => v.owner + '/' + v.id === tdSel && v.imei === imei)) || tdVeh.find(v => v.owner === cur.id && v.imei === imei);
+    if (!rec && tdKnown(imei, veh)) { // already in Inventory / Dashboard: check the status only, do not add a record
+      tdStatus('Checking status of ' + veh + '…', 'sending');
+      try { const st = await tdVltdRaw(veh); tdStatus(veh + ': VLTD ' + st + (st === 'Active' ? '' : ' (not active)'), st === 'Active' ? 'run' : 'err'); }
+      catch (e) { tdStatus('Could not check the status of ' + veh + '. Please try again.', 'err'); }
+      return;
+    }
     if (!rec) {
       const c = tdCfg();
       rec = {id: uid(), owner: cur.id, imei, vehicle: veh, vltd: '', vltdAt: '', pay: 'Pending', lat: c.lat, lon: c.lon, count: 0, by: cur.name || cur.username, user: cur.username, created: new Date().toISOString()};
@@ -2494,12 +2614,207 @@ async function tdVltdAll() {
 }
 async function tdCount(j) { // one more packet sent for this IMEI
   let rec = tdVeh.find(v => v.owner === j.owner && v.imei === j.imei);
+  if (!rec && tdKnown(j.imei, j.veh)) { await tdLog({owner: j.owner, imei: j.imei, vehicle: j.veh || ''}); return; } // already in Inventory / Dashboard: not added to Vehicle Database
   if (!rec) { rec = {id: uid(), owner: j.owner, imei: j.imei, vehicle: j.veh || '', pay: 'Pending', lat: j.lat, lon: j.lon, count: 0, by: cur.name || cur.username, user: cur.username, created: new Date().toISOString()}; tdVeh.push(rec); }
   if (j.veh && !rec.vehicle) rec.vehicle = j.veh;
   if (cur.role !== 'admin') { try { const q = await sb.from('ib_docs').select('data').eq('owner', rec.owner).eq('kind', TDV + rec.id).maybeSingle(); if (q.data && q.data.data && q.data.data.pay) rec.pay = q.data.data.pay; } catch (e) { /* keep */ } } // do not overwrite Admin's payment status
-  rec.count = (+rec.count || 0) + 1; rec.last = new Date().toISOString();
+  rec.count = (+rec.count || 0) + 1; rec.last = new Date().toISOString(); rec.lat = j.lat.toFixed(7); rec.lon = j.lon.toFixed(7);
   try { await tdSaveRec(rec); } catch (e) { console.error(e); toast('Packet count could not be saved: ' + errMsg(e)); }
   tdDraw();
+  await tdLog(rec);
+}
+/* packet log: one row per IMEI per hour, holding the time of every packet (used by the Report) */
+const TDL = 'tdlog:'; let tdLogB = {};
+async function tdLog(rec) {
+  const ts = new Date().toISOString(), kind = TDL + rec.imei + ':' + ts.slice(0, 13);
+  let b = tdLogB[kind];
+  if (!b) {
+    try { const q = await sb.from('ib_docs').select('data').eq('owner', rec.owner).eq('kind', kind).maybeSingle(); b = q.data && q.data.data && Array.isArray(q.data.data.t) ? q.data.data : null; } catch (e) { b = null; }
+    b = b || {imei: rec.imei, vehicle: rec.vehicle || '', t: []};
+    if (Object.keys(tdLogB).length > 40) tdLogB = {};
+    tdLogB[kind] = b;
+  }
+  b.t.push(ts); if (rec.vehicle) b.vehicle = rec.vehicle;
+  try { const w = await sb.from('ib_docs').upsert({owner: rec.owner, kind, data: b, updated_at: ts}, {onConflict: 'owner,kind'}); if (w.error) throw w.error; }
+  catch (e) { console.error(e); }
+}
+const tdAmPm = d => { const z = n => String(n).padStart(2, '0'), h = d.getHours(); return z(d.getDate()) + '-' + z(d.getMonth() + 1) + '-' + d.getFullYear() + '|' + z(h % 12 || 12) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds()) + ' ' + (h < 12 ? 'AM' : 'PM'); };
+async function tdReport() {
+  if (!can('report')) return;
+  const out = $('#tr-out'), rng = $('#tr-rng').value; let from, to;
+  if (rng === 'custom') {
+    const a = $('#tr-from').value, b = $('#tr-to').value;
+    if (!a || !b) { toast('Select the From and To date.'); return; }
+    from = new Date(a + 'T00:00:00'); to = new Date(b + 'T23:59:59.999');
+    if (from > to) { toast('From date must be before To date.'); return; }
+  } else { to = new Date(); from = new Date(to.getTime() - (+rng) * 3600000); }
+  tdRepShown = true;
+  out.innerHTML = '<div class="small" style="color:var(--muted)">Loading report…</div>';
+  try {
+    let q = sb.from('ib_docs').select('owner,data').like('kind', TDL + '%').gte('updated_at', from.toISOString()).order('updated_at', {ascending: false}).limit(1000);
+    if (cur.role !== 'admin') q = q.eq('owner', cur.id);
+    const r = await q; if (r.error) throw r.error;
+    const rows = [];
+    r.data.forEach(x => { const d = x.data || {}; const veh = d.vehicle || ((tdVeh.find(v => v.imei === d.imei) || {}).vehicle) || ''; (d.t || []).forEach(s => { const t = new Date(s); if (t >= from && t <= to) rows.push({t, imei: d.imei, veh}); }); });
+    // older data: only the last packet time was saved for these vehicles, so show that one entry
+    const have = new Set(rows.map(x => x.imei));
+    tdVeh.forEach(v => { if (have.has(v.imei) || !v.last) return; const t = new Date(v.last); if (!isNaN(t) && t >= from && t <= to) rows.push({t, imei: v.imei, veh: v.vehicle || '', old: true}); });
+    if (tddQs.trim()) { for (let i = rows.length - 1; i >= 0; i--) if (!tddMatch(rows[i].imei, rows[i].veh)) rows.splice(i, 1); }
+    rows.sort((a, b) => b.t - a.t);
+    const per = {}; rows.forEach(x => { per[x.imei] = per[x.imei] || {imei: x.imei, veh: x.veh, n: 0}; per[x.imei].n++; });
+    const label = rng === 'custom' ? fmtD($('#tr-from').value) + ' to ' + fmtD($('#tr-to').value) : 'Last ' + rng + ' hour' + (rng === '1' ? '' : 's');
+    if (!rows.length) { out.innerHTML = `<div class="empty">No data was updated (${esc(label)})${tddQs.trim() ? ' for "' + esc(tddQs.trim()) + '"' : ''}.</div>`; return; }
+    const sum = Object.values(per).sort((a, b) => b.n - a.n);
+    out.innerHTML = `<div style="font-weight:700;margin-bottom:8px">${esc(label)}: ${rows.length} update(s), ${sum.length} vehicle(s)</div>
+      <div class="tw" style="margin-bottom:14px"><table><thead><tr><th>Vehicle Number</th><th>IMEI</th><th>Updates</th></tr></thead><tbody>${sum.map(s => `<tr style="cursor:default"><td><b>${esc(s.veh || '—')}</b></td><td><code>${esc(s.imei)}</code></td><td><span class="cnt">${s.n}</span></td></tr>`).join('')}</tbody></table></div>
+      <div class="tw"><table><thead><tr><th>#</th><th>Vehicle Number</th><th>IMEI</th><th>Date</th><th>Time</th></tr></thead><tbody>${rows.slice(0, 500).map((x, i) => { const dt = tdAmPm(x.t).split('|'); return `<tr style="cursor:default"><td>${i + 1}</td><td><b>${esc(x.veh || '—')}</b></td><td><code>${esc(x.imei)}</code></td><td>${dt[0]}</td><td>${dt[1]}${x.old ? ' <span class="ex">last update</span>' : ''}</td></tr>`; }).join('')}</tbody></table></div>
+      ${rows.length > 500 ? '<div class="small" style="color:var(--muted);margin-top:8px">Showing the latest 500 of ' + rows.length + ' updates.</div>' : ''}`;
+  } catch (e) { console.error(e); out.innerHTML = '<div class="warn">Could not load the report. ' + esc(errMsg(e)) + '</div>'; }
+}
+
+/* ---------- Last updated date filter (Vehicle Database) ---------- */
+let tdDate = '';
+const tdZ = n => String(n).padStart(2, '0');
+const tdKey = d => d.getFullYear() + '-' + tdZ(d.getMonth() + 1) + '-' + tdZ(d.getDate());
+const tdDateOf = v => { const d = new Date(v.updated || v.last || v.created || ''); return isNaN(d) ? '' : tdKey(d); };
+let tdShowPaid = false;
+const tdPaid = v => v.pay === 'Done' || v.pay === 'Bill Done';
+const tdVis = () => tdShowPaid ? tdVeh : tdVeh.filter(v => !tdPaid(v));
+const tdFiltered = () => tdDate ? tdVis().filter(v => tdDateOf(v) === tdDate) : tdVis();
+function tdTogglePaid(on) { tdShowPaid = !!on; tdDraw(); }
+function tdSetDate(v) { tdDate = v || ''; tdDraw(); }
+function tdFBar() {
+  const cnt = $('#td-dcnt'); if (!cnt) return;
+  const vis = tdVis(), hid = tdVeh.length - vis.length;
+  cnt.textContent = 'Total ' + vis.length + ' vehicle(s)' + (hid ? ' (' + hid + ' Done record(s) hidden, see Tempering Dashboard)' : '');
+}
+
+/* ---------- Tempering Dashboard (graphs) ---------- */
+let tddDays = 14, tddBusy = false;
+const TDD_COL = ['#4f46e5', '#06b6d4', '#f59e0b', '#10b981', '#ef4444', '#8b5cf6'];
+function tddBars(items, o) { // o: {line: [..] second series}
+  const W = 640, H = 230, L = 34, R = 10, T = 22, B = 34, n = items.length;
+  const mx = Math.max(1, ...items.map(i => i.v), ...(o.line || [0])), step = Math.pow(10, Math.floor(Math.log10(mx))), top = Math.ceil(mx / step) * step;
+  const bw = (W - L - R) / n, y = v => T + (H - T - B) * (1 - v / top);
+  let s = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'chart')}"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs>`;
+  for (let k = 0; k <= 4; k++) { const v = top * k / 4, yy = y(v); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="rgba(148,163,184,.35)"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(v)}</text>`; }
+  items.forEach((it, i) => {
+    const x = L + i * bw + bw * .18, w = bw * .64, yy = y(it.v), h = H - B - yy;
+    s += `<rect x="${x}" y="${yy}" width="${w}" height="${Math.max(h, 0)}" rx="5" fill="${o.color || 'url(#gb)'}" opacity="${it.hi ? 1 : .85}"><title>${esc(it.t || it.l)}: ${it.v}</title></rect>`;
+    if (it.v && n <= 16) s += `<text x="${x + w / 2}" y="${yy - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${it.v}</text>`;
+    if (n <= 16 || i % Math.ceil(n / 14) === 0) s += `<text x="${x + w / 2}" y="${H - 14}" text-anchor="middle" font-size="10" fill="#64748b">${esc(it.l)}</text>`;
+  });
+  if (o.line) {
+    const pts = o.line.map((v, i) => [L + i * bw + bw / 2, y(v)]);
+    s += `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>` + pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>${esc(items[i].l)}: ${o.line[i]} vehicle(s)</title></circle>`).join('');
+  }
+  return s + '</svg>';
+}
+function tddDonut(items) {
+  const tot = items.reduce((a, i) => a + i.v, 0); if (!tot) return '<div class="nodata">No vehicles yet</div>';
+  const r = 60, c = 2 * Math.PI * r; let off = 0, arcs = '';
+  items.forEach(i => { if (!i.v) return; const len = c * i.v / tot; arcs += `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${i.c}" stroke-width="24" stroke-dasharray="${len} ${c - len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"><title>${esc(i.l)}: ${i.v}</title></circle>`; off += len; });
+  return `<div class="dn"><svg viewBox="0 0 160 160" role="img"><circle cx="80" cy="80" r="${r}" fill="none" stroke="rgba(148,163,184,.2)" stroke-width="24"/>${arcs}<text x="80" y="82" text-anchor="middle" font-size="28" font-weight="800" fill="#16202e">${tot}</text><text x="80" y="100" text-anchor="middle" font-size="11" fill="#64748b">vehicles</text></svg>
+    <div class="dl">${items.map(i => `<div><i style="background:${i.c}"></i>${esc(i.l)}<b>${i.v}</b></div>`).join('')}</div></div>`;
+}
+let tddQs = '', tddT = null, tdRepShown = false;
+const tddMatch = (imei, veh) => { const q = tddQs.trim(); if (!q) return true; const n = normVeh(q); return String(imei || '').toLowerCase().includes(q.toLowerCase()) || (!!n && normVeh(veh).includes(n)); };
+function tddSearch(v) {
+  tddQs = v || ''; tddPage = 0; clearTimeout(tddT);
+  tddT = setTimeout(() => { if (tab !== 'tdash') return; tddDevices(); if (tdRepShown) tdReport(); }, 250);
+}
+let tddPage = 0;
+const TDD_PER = 10;
+function tddGo(p) { tddPage = p; tddDevices(); }
+function tddDevices() {
+  const el = $('#tdd-dev'); if (!el) return;
+  const adm = cur.role === 'admin', list = tdVeh.filter(v => tddMatch(v.imei, v.vehicle)).sort((a, b) => String(b.updated || b.last || b.created || '').localeCompare(String(a.updated || a.last || a.created || '')));
+  const pages = Math.max(1, Math.ceil(list.length / TDD_PER)); if (tddPage >= pages) tddPage = pages - 1; if (tddPage < 0) tddPage = 0;
+  const from = tddPage * TDD_PER, part = list.slice(from, from + TDD_PER);
+  const pg = list.length > TDD_PER ? `<div class="pg"><button class="pill edt" ${tddPage === 0 ? 'disabled' : ''} onclick="tddGo(${tddPage - 1})">&laquo; Previous</button><span>Page ${tddPage + 1} of ${pages} &middot; ${from + 1}-${from + part.length} of ${list.length}</span><button class="pill add" ${tddPage >= pages - 1 ? 'disabled' : ''} onclick="tddGo(${tddPage + 1})">Next &raquo;</button></div>` : '';
+  el.innerHTML = `<div class="db-section glass"><div class="db-head"><h2>All Devices — Update Details</h2><span class="small" style="color:var(--muted)">${list.length} device(s)${tddQs.trim() ? ' found' : ''}, including Done records</span></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>IMEI</th><th>Vehicle Number</th><th>Last update</th><th>Update by</th><th>Payment status</th></tr></thead><tbody>${part.length ? part.map((v, i) => `<tr style="cursor:default"><td>${from + i + 1}</td><td><code>${esc(v.imei)}</code></td><td><b>${esc(v.vehicle || '—')}</b></td><td>${esc(tdFmtDT(v.updated || v.last || v.created))}</td><td>${esc(v.by || v.user || '—')}${adm && v.user && v.by !== v.user ? `<div class="small" style="color:var(--muted)">${esc(v.user)}</div>` : ''}</td><td><span class="paysel ${tdPayCls(TD_PAY.some(p => p[0] === v.pay) ? v.pay : 'Pending')}" style="display:inline-flex;align-items:center">${TD_PAY.some(p => p[0] === v.pay) ? v.pay : 'Pending'}</span></td></tr>`).join('') : `<tr><td colspan="6" class="empty">${tddQs.trim() ? 'No device matches this search.' : 'No devices yet.'}</td></tr>`}</tbody></table></div>${pg}</div>`;
+}
+function tddSetDays(n) { tddDays = n; renderTDash(); }
+async function renderTDash() {
+  if (!cur) return;
+  tdRepShown = false;
+  const seg = [7, 14, 30].map(d => `<button class="${d === tddDays ? 'on' : ''}" onclick="tddSetDays(${d})">${d} days</button>`).join('');
+  $('#main').innerHTML = `<div class="bar"><h2 style="margin:0">Tempering Dashboard</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="tdseg">${seg}</div><button class="ghost" onclick="renderTDash()">Refresh</button></div></div>
+    <div class="tdp tdd"><div class="glass" style="padding:14px 18px;margin-bottom:16px"><div class="fbar" style="margin:0"><div style="flex:1 1 260px"><label for="tdd-q">Search IMEI or vehicle number</label><input id="tdd-q" type="search" placeholder="e.g. 861409079049863 or UP63BT4161" value="${esc(tddQs)}" oninput="tddSearch(this.value)" autocomplete="off"></div><div style="flex:0 0 auto;min-width:0"><button class="pill sel" style="height:42px" onclick="$('#tdd-q').value = ''; tddSearch('')">Clear</button></div></div></div><div id="tdd-body"><div class="nodata">Loading dashboard…</div></div>
+      ${can('report') ? `<div class="db-section glass">
+        <div class="db-head"><h2>Report</h2></div>
+        <div class="two" style="align-items:end">
+          <div><label for="tr-rng" style="color:var(--muted);font-size:12px">Report type</label>
+            <select id="tr-rng" onchange="$('#tr-cus').hidden = this.value !== 'custom'">
+              <option value="1">Last 1 hour</option><option value="2">Last 2 hours</option><option value="6">Last 6 hours</option>
+              <option value="12">Last 12 hours</option><option value="24" selected>Last 24 hours</option><option value="custom">Custom date</option></select></div>
+          <div><button class="pill add" style="height:44px;width:100%" onclick="tdReport()">Show Report</button></div>
+        </div>
+        <div class="two" id="tr-cus" hidden style="margin-top:10px">
+          <div><label for="tr-from" style="color:var(--muted);font-size:12px">From date</label><input id="tr-from" type="date" value="${today()}"></div>
+          <div><label for="tr-to" style="color:var(--muted);font-size:12px">To date</label><input id="tr-to" type="date" value="${today()}"></div>
+        </div>
+        <div id="tr-out" style="margin-top:14px"><div class="small" style="color:var(--muted)">Choose a report type and press Show Report.</div></div>
+      </div>` : ''}
+<div id="tdd-dev"></div></div>`;
+  if (tddBusy) return; tddBusy = true;
+  try {
+    await tdLoad(); if (tab !== 'tdash') return;
+    tddDevices();
+    const now = new Date(), from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (tddDays - 1));
+    let all = [];
+    for (let p = 0; p < 20; p++) {
+      let q = sb.from('ib_docs').select('owner,data').like('kind', TDL + '%').gte('updated_at', from.toISOString()).order('updated_at', {ascending: false}).range(p * 1000, p * 1000 + 999);
+      if (cur.role !== 'admin') q = q.eq('owner', cur.id);
+      const r = await q; if (r.error) throw r.error; all = all.concat(r.data); if (r.data.length < 1000) break;
+    }
+    if (tab !== 'tdash') return;
+    const rows = [];
+    all.forEach(x => { const d = x.data || {}; const veh = d.vehicle || ((tdVeh.find(v => v.imei === d.imei) || {}).vehicle) || ''; (d.t || []).forEach(s => { const t = new Date(s); if (!isNaN(t) && t >= from) rows.push({t, imei: d.imei, veh}); }); });
+    const have = new Set(rows.map(x => x.imei)); // older data: only last packet time was saved
+    tdVeh.forEach(v => { if (have.has(v.imei) || !v.last) return; const t = new Date(v.last); if (!isNaN(t) && t >= from) rows.push({t, imei: v.imei, veh: v.vehicle || ''}); });
+    const tk = tdKey(now), days = [];
+    for (let i = 0; i < tddDays; i++) { const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i); days.push({k: tdKey(d), l: tdZ(d.getDate()) + '/' + tdZ(d.getMonth() + 1), n: 0, s: new Set()}); }
+    const dm = {}; days.forEach(d => { dm[d.k] = d; });
+    const hrs = Array.from({length: 24}, (_, h) => ({l: tdZ(h), v: 0, t: tdZ(h) + ':00'})), per = {};
+    rows.forEach(x => {
+      const k = tdKey(x.t), d = dm[k]; if (d) { d.n++; d.s.add(x.imei); }
+      if (k === tk) hrs[x.t.getHours()].v++;
+      per[x.imei] = per[x.imei] || {veh: x.veh, n: 0}; per[x.imei].n++;
+    });
+    const today = dm[tk] || {n: 0, s: new Set()};
+    const totalPk = tdVeh.reduce((a, v) => a + (+v.count || 0), 0) || rows.length;
+    const act = tdVeh.filter(v => /^active$/i.test(v.vltd || '')).length, ina = tdVeh.filter(v => v.vltd && !/^active$/i.test(v.vltd)).length;
+    const pay = {Pending: 0, Done: 0, 'Bill Done': 0}; tdVeh.forEach(v => { pay[TD_PAY.some(p => p[0] === v.pay) ? v.pay : 'Pending']++; });
+    const top = Object.values(per).sort((a, b) => b.n - a.n).slice(0, 8), tmx = top.length ? top[0].n : 1;
+    const dItems = days.map(d => ({l: d.l, v: d.n, t: fmtD(d.k), hi: d.k === tk}));
+    $('#tdd-body').innerHTML = `
+      <div class="kpis">
+        <div class="kpi" style="--c:#4f46e5"><div class="kl">Today Update</div><div class="kv">${today.n}</div><div class="ks">packets sent today</div></div>
+        <div class="kpi" style="--c:#0d9488"><div class="kl">Total Update</div><div class="kv">${totalPk}</div><div class="ks">all packets sent till now</div></div>
+        <div class="kpi" style="--c:#f59e0b"><div class="kl">Vehicles Updated Today</div><div class="kv">${today.s.size}</div><div class="ks">unique vehicles today</div></div>
+        <div class="kpi" style="--c:#8b5cf6"><div class="kl">Total Vehicles</div><div class="kv">${tdVeh.length}</div><div class="ks">in Vehicle Database</div></div>
+      </div>
+      <div class="charts">
+        <div class="glass"><div class="ct"><h3>Daily updates — last ${tddDays} days</h3><div class="lg"><span><i style="background:#4f46e5"></i>Updates (packets)</span><span><i style="background:#f59e0b"></i>Vehicles</span></div></div>
+          ${rows.length ? tddBars(dItems, {line: days.map(d => d.s.size), label: 'Daily updates'}) : '<div class="nodata">No update data in this period.</div>'}</div>
+        <div class="charts">
+          <div class="glass"><div class="ct"><h3>Payment status</h3></div>${tddDonut([{l: 'Pending', v: pay.Pending, c: '#f59e0b'}, {l: 'Done', v: pay.Done, c: '#10b981'}, {l: 'Bill Done', v: pay['Bill Done'], c: '#3b82f6'}])}</div>
+        </div>
+      </div>`;
+  } catch (e) { console.error(e); const b = $('#tdd-body'); if (b) b.innerHTML = '<div class="warn">Could not load the dashboard. ' + esc(errMsg(e)) + '</div>'; }
+  finally { tddBusy = false; }
+}
+
+/* every packet: move ~10 m ahead, speed 20-30, heading changes a little */
+const TD_STEP_M = 10, TD_SPD_MIN = 20, TD_SPD_MAX = 30;
+function tdAdvance(j) {
+  j.hdg = (((j.hdg + (Math.random() * 16 - 8)) % 360) + 360) % 360;                         // heading: small random turn (-8 to +8 deg)
+  j.spd = Math.min(TD_SPD_MAX, Math.max(TD_SPD_MIN, j.spd + (Math.random() * 4 - 2)));      // speed: stays between 20 and 30
+  const h = j.hdg * Math.PI / 180;
+  j.lat += TD_STEP_M * Math.cos(h) / 111320;                                                // 10 m north/south part
+  j.lon += TD_STEP_M * Math.sin(h) / (111320 * Math.max(0.01, Math.cos(j.lat * Math.PI / 180))); // 10 m east/west part
 }
 
 /* send loop */
@@ -2511,13 +2826,11 @@ async function tdStart() {
   const c = adm ? tdReadCfg('tp') : tdCfg();
   if (!c.ip || !(+c.port > 0 && +c.port < 65536)) { tdStatus('Server IP / port is not set. Ask the Admin.', 'err'); return; }
   let sel = tdSel ? tdVeh.find(v => v.owner + '/' + v.id === tdSel) : null;
-  if (!sel || sel.imei !== imei) sel = tdVeh.find(v => v.owner === cur.id && v.imei === imei) || null;
+  if (!sel || sel.imei !== imei) sel = tdVeh.find(v => v.owner === cur.id && v.imei === imei) || tdVeh.find(v => v.imei === imei) || null;
   const num = (x, d) => { const n = parseFloat(x); return Number.isFinite(n) ? n : parseFloat(d); };
   const fix = (n, d) => Number.isFinite(n) ? n : parseFloat(d);
-  const tLat = parseFloat(($('#tp-lat') || {}).value), tLon = parseFloat(($('#tp-lon') || {}).value);
-  const lat = adm ? fix(num(c.lat, TD_DEF.lat), TD_DEF.lat) : (Number.isFinite(tLat) ? tLat : fix(num(sel && sel.lat, c.lat), TD_DEF.lat));
-  const lon = adm ? fix(num(c.lon, TD_DEF.lon), TD_DEF.lon) : (Number.isFinite(tLon) ? tLon : fix(num(sel && sel.lon, c.lon), TD_DEF.lon));
-  tdJob = {imei, c, adm, lat, lon, owner: sel ? sel.owner : cur.id, veh: normVeh(($('#td-veh') || {}).value), vendor: tdVendor, speed: 0, course: Math.random() * 360};
+  const lat = fix(adm ? num(c.lat, TD_DEF.lat) : num(sel && sel.lat, c.lat), TD_DEF.lat), lon = fix(adm ? num(c.lon, TD_DEF.lon) : num(sel && sel.lon, c.lon), TD_DEF.lon);
+  tdJob = {imei, c, adm, lat, lon, spd: TD_SPD_MIN + Math.random() * (TD_SPD_MAX - TD_SPD_MIN), hdg: 207.78, owner: sel ? sel.owner : cur.id, veh: normVeh(($('#td-veh') || {}).value)};
   tdRun = true; tdSent = 0; tdPkt = '';
   tdUI(); tdStatus('Starting loop…', 'run');
   tdLoop();
@@ -2537,9 +2850,8 @@ async function tdLoop() {
 }
 async function tdSendOnce() {
   const j = tdJob; if (!j) return;
-  tdStepMove(j); // vehicle has moved on since the last packet: speed, heading and position all update
   const rec = tdVeh.find(v => v.owner === j.owner && v.imei === j.imei);
-  const packet = tdPacket(j.imei, j.lat, j.lon, ((rec && +rec.count) || 0) + 1, j.vendor, j.speed, j.course, j.veh);
+  const packet = tdPacket(j.imei, j.lat, j.lon, (rec ? (+rec.count || 0) : tdSent) + 1, j.spd, j.hdg);
   tdPkt = j.adm ? packet : ''; const pk = $('#td-pk'); if (pk) pk.textContent = tdPkt;
   tdStatus('Sending packet…', 'sending');
   let ok = false, err = '', res = {};
@@ -2549,9 +2861,10 @@ async function tdSendOnce() {
     clearTimeout(t);
     res = await r.json(); ok = !!(res && res.ok); err = ok ? '' : ((res && res.error) || 'Server did not accept the data');
   } catch (e) { err = e.name === 'AbortError' ? 'Server took too long' : 'Could not reach the server'; }
-  if (ok) { tdSent++; await tdCount(j); }
+  const sentPos = j.lat.toFixed(7) + ', ' + j.lon.toFixed(7) + ' · ' + j.spd.toFixed(1) + ' km/h · ' + j.hdg.toFixed(1) + '°';
+  if (ok) { tdSent++; tdAdvance(j); await tdCount(j); }
   if (!tdRun) return; // stopped while this packet was on its way
-  if (ok) tdStatus('Packet #' + tdSent + ' sent · ' + j.speed.toFixed(1) + ' km/h · ' + (res.sent_bytes || 0) + ' bytes · ' + (res.latency_ms || 0) + ' ms' + (res.reply ? '\nReply: ' + res.reply : ''), 'run');
+  if (ok) tdStatus('Packet #' + tdSent + ' sent · ' + (j.adm ? sentPos + ' · ' : '') + (res.sent_bytes || 0) + ' bytes · ' + (res.latency_ms || 0) + ' ms' + (res.reply ? '\nReply: ' + res.reply : ''), 'run');
   else tdStatus('Failed: ' + (j.adm ? err : 'the update was not sent') + ' (retrying…)', 'err');
 }
 
@@ -2716,7 +3029,7 @@ function delMTrip(id) {
 
 /* ---------- create account (Admin only) ---------- */
 const USERS_KEY = 'billing-users-v1'; // old browser-only accounts (used for moving data)
-const PERMS = [['dash', 'Dashboard'], ['new', 'Create invoice'], ['invoices', 'View invoices'], ['addcust', 'Add customer inside Create invoice'], ['payment', 'Record payments'], ['inv', 'Inventory (view device list)'], ['invadd', 'Inventory: add / edit device manually'], ['invbulk', 'Inventory: bulk upload (Excel / CSV)'], ['recharge', 'Recharge Request (send requests to Admin)'], ['td', 'Update Tempering Data (IMEI only)'], ['delete', 'Delete single items only (bill, device)']];
+const PERMS = [['dash', 'Dashboard'], ['new', 'Create invoice'], ['invoices', 'View invoices'], ['addcust', 'Add customer inside Create invoice'], ['payment', 'Record payments'], ['inv', 'Inventory (view device list)'], ['invadd', 'Inventory: add / edit device manually'], ['invbulk', 'Inventory: bulk upload (Excel / CSV)'], ['recharge', 'Recharge Request (send requests to Admin)'], ['td', 'Update Tempering Data (IMEI only)'], ['report', 'Update Tempering Data: Report'], ['delete', 'Delete single items only (bill, device)']];
 const MINE_PERMS = [['mdash', 'Mines Dashboard'], ['mtrucks', 'Trucks (view list)'], ['mtrucksedit', 'Trucks: add / edit / delete'], ['mtrips', 'Trips & Loads (view)'], ['mtripsadd', 'Trips & Loads: add / delete entries']];
 const DEF_MINE = ['mdash', 'mtrucks', 'mtrips'];
 const DEF_PERMS = ['dash', 'new', 'invoices', 'inv', 'payment', 'addcust', 'invadd', 'invbulk', 'recharge'];
@@ -2796,7 +3109,7 @@ async function renderUsers() {
         <td>${MODS.filter(([k]) => (Array.isArray((x.perms || {})._mods) ? x.perms._mods : ['bill']).includes(k)).map(m => m[1]).join(', ')}</td>
         <td class="rt">${PERMS.filter(([k]) => pv(x.perms || {}, k) && (Array.isArray((x.perms || {})._mods) ? x.perms._mods : ['bill']).includes('bill')).concat(MINE_PERMS.filter(([k]) => (x.perms || {})[k] && Array.isArray(x.perms._mods) && x.perms._mods.includes('mines'))).map(p => p[1]).join(', ') || 'None'}</td>
         <td class="num">${billCounts[x.id] || 0}</td>
-        <td><div class="row-actions"><button class="ghost" onclick="viewAs('${x.id}')">Open data</button>
+        <td><div class="row-actions"><button class="ghost" onclick="viewAs('${x.id}')">Open data</button><button class="ghost" onclick="editU = '${x.id}'; tmpLogo = usersCache.find(y => y.id === '${x.id}').logo || ''; renderUsers(); window.scrollTo(0, 0)">Edit</button>
         <button class="ghost danger" onclick="delUser('${x.id}')">Delete</button></div></td></tr>`).join('')
         : '<tr><td colspan="7" class="empty">No accounts yet. Create the first one above.</td></tr>'}</tbody></table></div></div>
     ${hasOld ? `<div class="card"><h3>Old data found in this browser</h3>
@@ -2911,120 +3224,105 @@ async function startSession(p) {
   catch (e) { console.error(e); $('#le').textContent = 'Could not load your data. Check the internet and try again.'; return false; }
   cur = p; acct = p; usersLoaded = false;
   db = load(); resetState(); afterLoad(); drawViewBar();
-  $('#login').hidden = true; $('#lscene').innerHTML = ''; $('#lp').value = ''; $('#le').textContent = '';
+  $('#login').hidden = true; $('#lp').value = ''; $('#le').textContent = '';
+  document.body.classList.add('in', 'mhide');
   curMod = hasMod('bill') ? 'bill' : 'mines';
   applyNav(); go(firstTab() || 'dash');
   rrSeen = null; rrCache = []; setRRBadge(0); pollReq(true);
   return true;
 }
-/* ---------- PIN login (this device only) ---------- */
-const PINKEY = 'ibpin1';
-let pendCred = null;
-const pinOk = () => !!(window.crypto && crypto.subtle);
-const pinLoad = () => { try { return JSON.parse(localStorage.getItem(PINKEY) || 'null'); } catch (e) { return null; } };
-const pinStore = d => { try { localStorage.setItem(PINKEY, JSON.stringify(d)); } catch (e) {} };
-const pinClear = () => { try { localStorage.removeItem(PINKEY); } catch (e) {} };
-const b64 = a => btoa(String.fromCharCode.apply(null, new Uint8Array(a)));
-const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
-async function pinKey(pin, salt) {
-  const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256'}, m, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
-}
-async function pinSave(u, pw, pin) {
-  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await pinKey(pin, salt), new TextEncoder().encode(pw));
-  pinStore({u, s: b64(salt), i: b64(iv), c: b64(ct), f: 0});
-}
-function setMode(m) {
-  const d = pinOk() ? pinLoad() : null;
-  if (m === 'pin' && !d) m = 'pw';
-  $('#pwview').hidden = $('#pwbtns').hidden = m === 'pin';
-  $('#pinview').hidden = $('#pinbtns').hidden = m !== 'pin';
-  $('#topin').hidden = !d;
-  $('#le').textContent = '';
-  if (m === 'pin') { $('#lpin').value = ''; setTimeout(() => $('#lpin').focus(), 50); }
-  else if (d && !$('#lu').value) $('#lu').value = d.u;
-}
-function showLoginScene() { const el = $('#lscene'); if (el && !el.firstChild) el.innerHTML = '<div class="tilt">' + mineScene().replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ') + '</div>'; }
-function initLoginMode() { showLoginScene(); setMode(pinOk() && pinLoad() ? 'pin' : 'pw'); }
-function offerPin(u, p) {
-  if (!pinOk()) return;
-  pendCred = {u, p}; $('#ps1').value = $('#ps2').value = ''; $('#pse').textContent = ''; $('#pinset').hidden = false; $('#ps1').focus();
-}
-function closePinSet() { pendCred = null; $('#pinset').hidden = true; }
-async function savePin() {
-  const a = $('#ps1').value.trim(), b = $('#ps2').value.trim(), e = m => { $('#pse').textContent = m; };
-  if (!/^\d{4,6}$/.test(a)) { e('PIN must be 4 to 6 digits.'); return; }
-  if (a !== b) { e('The two PINs do not match.'); return; }
-  if (!pendCred) { closePinSet(); return; }
-  try { await pinSave(pendCred.u, pendCred.p, a); toast('PIN saved. Next time sign in with PIN.'); } catch (x) { console.error(x); toast('Could not save the PIN on this device.'); }
-  closePinSet();
-}
-async function signIn(n, p, fromPin) {
+async function login() {
   const err = m => { $('#le').textContent = m; };
   if (!sb) { err('Could not load the login service. Check the internet and refresh the page.'); return; }
-  const btn = document.querySelector(fromPin ? '#pinbtns .lgo' : '#pwbtns .lgo'); btn.disabled = true; err('Signing in…');
+  const n = IS_APK ? '' : $('#lu').value.trim(), p = $('#lp').value;
+  if (IS_APK ? !p : (!n || !p)) { err(IS_APK ? 'Enter your PIN.' : 'Enter your User ID and password.'); return; }
+  const btn = document.querySelector('#login .lgo'); btn.disabled = true; err('Signing in…');
   try {
-    const r = await sb.auth.signInWithPassword({email: toEmail(n), password: p});
-    if (r.error) {
-      if (/invalid|credentials/i.test(r.error.message)) {
-        if (fromPin) { pinClear(); setMode('pw'); $('#lu').value = n; err('Your password was changed. Please sign in with User ID and password.'); }
-        else err('User ID or password is wrong. Try again.');
-      } else err(r.error.message);
-      return;
+    let email = toEmail(n);
+    if (IS_APK) { // APK: the PIN alone finds the account
+      const f = await sb.rpc('ib_pin_lookup', {p_pin: p});
+      if (f.error) { err(f.error.message); return; }
+      if (!f.data) { err('Wrong PIN. Try again.'); return; }
+      email = f.data;
     }
+    const r = await sb.auth.signInWithPassword({email, password: p});
+    if (r.error) { err(/invalid|credentials/i.test(r.error.message) ? (IS_APK ? 'Wrong PIN. Try again.' : 'User ID or password is wrong. Try again.') : r.error.message); return; }
     const prof = await getProfile(r.data.user.id);
     if (!prof) { await sb.auth.signOut(); err('This account is not set up yet. Please ask the Admin.'); return; }
+    if (IS_APK) { // remember the PIN version; a change later forces logout
+      const s = await sb.rpc('ib_pin_stamp');
+      if (s.error || !s.data) { await sb.auth.signOut(); err('Could not finish sign in. Run the PIN SQL in Supabase.'); return; }
+      try { localStorage.setItem(STAMP_KEY, s.data); } catch (e) {}
+    }
     err('Opening your account…');
-    const ok = await startSession(prof);
-    if (ok && !fromPin) offerPin(n, p);
+    await startSession(prof);
   } catch (e) { console.error(e); err('Could not sign in. Check the internet and try again.'); }
   finally { btn.disabled = false; }
-}
-async function login() {
-  const n = $('#lu').value.trim(), p = $('#lp').value;
-  if (!n || !p) { $('#le').textContent = 'Enter your User ID and password.'; return; }
-  await signIn(n, p, false);
-}
-async function pinLogin() {
-  const err = m => { $('#le').textContent = m; };
-  const d = pinLoad(); if (!d || !pinOk()) { setMode('pw'); return; }
-  const pin = $('#lpin').value.trim();
-  if (!/^\d{4,6}$/.test(pin)) { err('Enter your 4 to 6 digit PIN.'); return; }
-  let pw;
-  try { pw = new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(d.i)}, await pinKey(pin, unb64(d.s)), unb64(d.c))); }
-  catch (e) {
-    d.f = (d.f || 0) + 1; $('#lpin').value = '';
-    if (d.f >= 5) { pinClear(); setMode('pw'); err('Too many wrong PINs. Please sign in with User ID and password.'); }
-    else { pinStore(d); err('Wrong PIN. ' + (5 - d.f) + ' tries left.'); }
-    return;
-  }
-  if (d.f) { d.f = 0; pinStore(d); }
-  await signIn(d.u, pw, true);
 }
 function endSession() {
   curMod = 'bill'; document.body.classList.remove('mines'); $('#modbar').hidden = true; mEditT = null;
   clearTimeout(syncTimer); dirty = false; syncing = false;
-  tdStop(); tdAdminCfg = null; tdVeh = []; tdSel = ''; tdSent = 0; tdPkt = ''; tdMsg = {t: 'Result will appear here', s: ''};
+  sharedDev = []; sentShare = ''; sharedAt = 0; tdStop(); tdAdminCfg = null; tdVeh = []; tdSel = ''; tdSent = 0; tdPkt = ''; tdMsg = {t: 'Result will appear here', s: ''};
   cur = null; acct = null; db = defaults(); remote = {core: {}, invoices: []}; sent = {core: '', inv: {}};
   rrSeen = null; rrCache = []; setRRBadge(0);
+  document.body.classList.remove('in', 'mhide');
   closeViewer(); closePay(); $('#choice').hidden = true; $('#main').innerHTML = ''; $('#viewbar').hidden = true;
   $('#login').hidden = false; $('#lu').value = ''; $('#lp').value = ''; $('#le').textContent = '';
-  initLoginMode();
 }
 async function logout() {
   if (!(await flush()) && !confirm('Your last changes are not saved online yet. Log out anyway?')) return;
   const was = cur; cur = null;
   try { await sb.auth.signOut(); } catch (e) {}
+  try { localStorage.removeItem(STAMP_KEY); } catch (e) {}
   cur = was; endSession();
-  if (!$('#pinview').hidden) $('#lpin').focus(); else $('#lu').focus();
+  $('#lu').focus();
 }
-initLoginMode();
 if (sb) sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && cur) endSession(); });
+
+/* ---------- APK mode: PIN login + auto logout when the PIN is changed ---------- */
+const IS_APK = (() => {
+  try { if (/[?&]apk=1\b/.test(location.search)) localStorage.setItem('apk-mode', '1'); return !!window.Capacitor || localStorage.getItem('apk-mode') === '1'; }
+  catch (e) { return !!window.Capacitor; }
+})();
+const STAMP_KEY = 'pin-stamp';
+if (IS_APK) {
+  $('#lf').hidden = true; $('#lt').textContent = 'Enter PIN'; $('#ls').textContent = 'Enter your PIN to open your software.';
+  $('#lpl').textContent = 'PIN'; const lp = $('#lp'); lp.placeholder = 'Enter your PIN'; lp.setAttribute('inputmode', 'numeric'); lp.autocomplete = 'off';
+  $('#lshow').setAttribute('aria-label', 'Show PIN');
+}
+let pinChecking = false;
+async function pinKick(msg) {
+  await flush().catch(() => {}); // save pending work while the old session still works
+  const was = cur; cur = null;
+  try { await sb.auth.signOut(); } catch (e) {}
+  try { localStorage.removeItem(STAMP_KEY); } catch (e) {}
+  cur = was; if (cur) endSession();
+  $('#le').textContent = msg;
+}
+async function pinGuard() {
+  if (!IS_APK || !sb || !cur || pinChecking) return;
+  pinChecking = true;
+  try {
+    const s = await sb.rpc('ib_pin_stamp');
+    if (s.error) return; // offline or server busy: check again later
+    if (!s.data || s.data !== localStorage.getItem(STAMP_KEY)) await pinKick('Your PIN was changed. Please log in with the new PIN.');
+  } catch (e) { /* ignore */ }
+  finally { pinChecking = false; }
+}
+if (IS_APK) {
+  setInterval(pinGuard, 10000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pinGuard(); });
+  window.addEventListener('online', pinGuard);
+}
 (async function resume() {
   if (!sb) { $('#le').textContent = 'Could not load the login service. Check the internet and refresh the page.'; return; }
   try {
     const s = await sb.auth.getSession(); if (!s.data.session) return;
+    if (IS_APK) { // saved login is valid only while the PIN is the same as at login
+      const k = await sb.rpc('ib_pin_stamp');
+      if (k.error) { $('#le').textContent = 'Could not check your login. Check the internet and reopen the app.'; return; }
+      if (!k.data || k.data !== localStorage.getItem(STAMP_KEY)) { try { await sb.auth.signOut(); localStorage.removeItem(STAMP_KEY); } catch (e) {} $('#le').textContent = 'Please enter your PIN.'; return; }
+    }
     $('#le').textContent = 'Opening your account…';
     const prof = await getProfile(s.data.session.user.id);
     if (prof) await startSession(prof); else { $('#le').textContent = ''; await sb.auth.signOut(); }
