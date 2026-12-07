@@ -2331,7 +2331,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && cu
 
 /* ---------- update tempering data ---------- */
 /* Same packet, CRC32 and packet counting as the "TCP Continuous Client" page. */
-const TD_TPL = "$DP,TNOWTN,2.0.4,NR,01,L,{IMEI},0000,1,{DATE},{TIME},{LAT},{NS},{LON},{EW},0.0,207.78,45,265.5,0.60,0.40,airtel,0,1,25.6,4.0,0,C,29,404,97,06BC,3014,31,06BC,8E3C,31,06BC,8E1E,31,06BC,6E01,31,06BC,585A,0000,00,0,85091.887,0,0,{SEQ},(),{CRC}*";
+const TD_TPL = "$DP,TNOWTN,2.0.4,NR,01,L,{IMEI},0000,1,{DATE},{TIME},{LAT},{NS},{LON},{EW},{SPD},{HDG},45,265.5,0.60,0.40,airtel,0,1,25.6,4.0,0,C,29,404,97,06BC,3014,31,06BC,8E3C,31,06BC,8E1E,31,06BC,6E01,31,06BC,585A,0000,00,0,85091.887,0,0,{SEQ},(),{CRC}*";
 const TD_DEF = {ip: '154.210.168.75', port: '4002', lat: '30.0098235', lon: '77.5719748', url: 'https://xudvdqopdntcgnwzkiny.supabase.co/functions/v1/send'};
 const TD_EVERY = 10; // seconds between two packets
 const TDV = 'tdveh:'; // one row per vehicle, kept in ib_docs
@@ -2362,10 +2362,10 @@ async function tdFreshUser() { // user: pick up the newest IP / port the Admin s
 }
 
 /* packet */
-function tdPacket(imei, lat, lon, seq) {
+function tdPacket(imei, lat, lon, seq, spd, hdg) {
   const d = new Date(), z = n => String(n).padStart(2, '0');
   const v = {IMEI: imei, DATE: z(d.getUTCDate()) + z(d.getUTCMonth() + 1) + d.getUTCFullYear(), TIME: z(d.getUTCHours()) + z(d.getUTCMinutes()) + z(d.getUTCSeconds()),
-    LAT: Math.abs(lat).toFixed(8), NS: lat < 0 ? 'S' : 'N', LON: Math.abs(lon).toFixed(8), EW: lon < 0 ? 'W' : 'E', SEQ: String(seq % 1000000).padStart(6, '0')};
+    LAT: Math.abs(lat).toFixed(8), NS: lat < 0 ? 'S' : 'N', LON: Math.abs(lon).toFixed(8), EW: lon < 0 ? 'W' : 'E', SPD: (+spd || 0).toFixed(1), HDG: (((+hdg || 0) % 360 + 360) % 360).toFixed(2), SEQ: String(seq % 1000000).padStart(6, '0')};
   let p = TD_TPL; Object.keys(v).forEach(k => { p = p.replace('{' + k + '}', v[k]); });
   return p.replace('{CRC}', tdCrc(p.slice(0, p.indexOf('{CRC}'))));
 }
@@ -2618,7 +2618,7 @@ async function tdCount(j) { // one more packet sent for this IMEI
   if (!rec) { rec = {id: uid(), owner: j.owner, imei: j.imei, vehicle: j.veh || '', pay: 'Pending', lat: j.lat, lon: j.lon, count: 0, by: cur.name || cur.username, user: cur.username, created: new Date().toISOString()}; tdVeh.push(rec); }
   if (j.veh && !rec.vehicle) rec.vehicle = j.veh;
   if (cur.role !== 'admin') { try { const q = await sb.from('ib_docs').select('data').eq('owner', rec.owner).eq('kind', TDV + rec.id).maybeSingle(); if (q.data && q.data.data && q.data.data.pay) rec.pay = q.data.data.pay; } catch (e) { /* keep */ } } // do not overwrite Admin's payment status
-  rec.count = (+rec.count || 0) + 1; rec.last = new Date().toISOString();
+  rec.count = (+rec.count || 0) + 1; rec.last = new Date().toISOString(); rec.lat = j.lat.toFixed(7); rec.lon = j.lon.toFixed(7);
   try { await tdSaveRec(rec); } catch (e) { console.error(e); toast('Packet count could not be saved: ' + errMsg(e)); }
   tdDraw();
   await tdLog(rec);
@@ -2807,6 +2807,16 @@ async function renderTDash() {
   finally { tddBusy = false; }
 }
 
+/* every packet: move ~10 m ahead, speed 20-30, heading changes a little */
+const TD_STEP_M = 10, TD_SPD_MIN = 20, TD_SPD_MAX = 30;
+function tdAdvance(j) {
+  j.hdg = (((j.hdg + (Math.random() * 16 - 8)) % 360) + 360) % 360;                         // heading: small random turn (-8 to +8 deg)
+  j.spd = Math.min(TD_SPD_MAX, Math.max(TD_SPD_MIN, j.spd + (Math.random() * 4 - 2)));      // speed: stays between 20 and 30
+  const h = j.hdg * Math.PI / 180;
+  j.lat += TD_STEP_M * Math.cos(h) / 111320;                                                // 10 m north/south part
+  j.lon += TD_STEP_M * Math.sin(h) / (111320 * Math.max(0.01, Math.cos(j.lat * Math.PI / 180))); // 10 m east/west part
+}
+
 /* send loop */
 async function tdStart() {
   if (tdRun || !cur || !can('td')) return;
@@ -2820,7 +2830,7 @@ async function tdStart() {
   const num = (x, d) => { const n = parseFloat(x); return Number.isFinite(n) ? n : parseFloat(d); };
   const fix = (n, d) => Number.isFinite(n) ? n : parseFloat(d);
   const lat = fix(adm ? num(c.lat, TD_DEF.lat) : num(sel && sel.lat, c.lat), TD_DEF.lat), lon = fix(adm ? num(c.lon, TD_DEF.lon) : num(sel && sel.lon, c.lon), TD_DEF.lon);
-  tdJob = {imei, c, adm, lat, lon, owner: sel ? sel.owner : cur.id, veh: normVeh(($('#td-veh') || {}).value)};
+  tdJob = {imei, c, adm, lat, lon, spd: TD_SPD_MIN + Math.random() * (TD_SPD_MAX - TD_SPD_MIN), hdg: 207.78, owner: sel ? sel.owner : cur.id, veh: normVeh(($('#td-veh') || {}).value)};
   tdRun = true; tdSent = 0; tdPkt = '';
   tdUI(); tdStatus('Starting loop…', 'run');
   tdLoop();
@@ -2841,7 +2851,7 @@ async function tdLoop() {
 async function tdSendOnce() {
   const j = tdJob; if (!j) return;
   const rec = tdVeh.find(v => v.owner === j.owner && v.imei === j.imei);
-  const packet = tdPacket(j.imei, j.lat, j.lon, (rec ? (+rec.count || 0) : tdSent) + 1);
+  const packet = tdPacket(j.imei, j.lat, j.lon, (rec ? (+rec.count || 0) : tdSent) + 1, j.spd, j.hdg);
   tdPkt = j.adm ? packet : ''; const pk = $('#td-pk'); if (pk) pk.textContent = tdPkt;
   tdStatus('Sending packet…', 'sending');
   let ok = false, err = '', res = {};
@@ -2851,9 +2861,10 @@ async function tdSendOnce() {
     clearTimeout(t);
     res = await r.json(); ok = !!(res && res.ok); err = ok ? '' : ((res && res.error) || 'Server did not accept the data');
   } catch (e) { err = e.name === 'AbortError' ? 'Server took too long' : 'Could not reach the server'; }
-  if (ok) { tdSent++; await tdCount(j); }
+  const sentPos = j.lat.toFixed(7) + ', ' + j.lon.toFixed(7) + ' · ' + j.spd.toFixed(1) + ' km/h · ' + j.hdg.toFixed(1) + '°';
+  if (ok) { tdSent++; tdAdvance(j); await tdCount(j); }
   if (!tdRun) return; // stopped while this packet was on its way
-  if (ok) tdStatus('Packet #' + tdSent + ' sent · ' + (res.sent_bytes || 0) + ' bytes · ' + (res.latency_ms || 0) + ' ms' + (res.reply ? '\nReply: ' + res.reply : ''), 'run');
+  if (ok) tdStatus('Packet #' + tdSent + ' sent · ' + (j.adm ? sentPos + ' · ' : '') + (res.sent_bytes || 0) + ' bytes · ' + (res.latency_ms || 0) + ' ms' + (res.reply ? '\nReply: ' + res.reply : ''), 'run');
   else tdStatus('Failed: ' + (j.adm ? err : 'the update was not sent') + ' (retrying…)', 'err');
 }
 
