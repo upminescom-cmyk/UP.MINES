@@ -2331,7 +2331,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && cu
 
 /* ---------- update tempering data ---------- */
 /* Same packet, CRC32 and packet counting as the "TCP Continuous Client" page. */
-const TD_TPL = "$DP,TNOWTN,2.0.4,NR,01,L,{IMEI},0000,1,{DATE},{TIME},{LAT},{NS},{LON},{EW},{SPD},{HDG},45,265.5,0.60,0.40,airtel,0,1,25.6,4.0,0,C,29,404,97,06BC,3014,31,06BC,8E3C,31,06BC,8E1E,31,06BC,6E01,31,06BC,585A,0000,00,0,85091.887,0,0,{SEQ},(),{CRC}*";
+const TD_TPL = "$DP,TNOWTN,2.0.8,NR,01,L,{IMEI},0000,1,{DATE},{TIME},{LAT},{NS},{LON},{EW},{SPD},{HDG},45,265.5,0.60,0.40,airtel,0,1,25.6,4.0,0,O,29,404,97,06BC,3014,31,06BC,8E3C,31,06BC,8E1E,31,06BC,6E01,31,06BC,585A,0000,00,0,85091.887,0,0,{SEQ},(),{CRC}*";
 const TD_DEF = {ip: '154.210.168.75', port: '4002', lat: '30.0098235', lon: '77.5719748', url: 'https://xudvdqopdntcgnwzkiny.supabase.co/functions/v1/send'};
 const TD_EVERY = 10; // seconds between two packets
 const TDV = 'tdveh:'; // one row per vehicle, kept in ib_docs
