@@ -2333,7 +2333,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && cu
 /* Same packet, CRC32 and packet counting as the "TCP Continuous Client" page. */
 const TD_TPL = "$DP,TNOWTN,2.0.8,NR,01,L,{IMEI},0000,1,{DATE},{TIME},{LAT},{NS},{LON},{EW},{SPD},{HDG},45,265.5,0.60,0.40,airtel,0,1,25.6,4.0,0,O,29,404,97,06BC,3014,31,06BC,8E3C,31,06BC,8E1E,31,06BC,6E01,31,06BC,585A,0000,00,0,85091.887,0,0,{SEQ},(),{CRC}*";
 const TD_DEF = {ip: '154.210.168.75', port: '4002', lat: '30.0098235', lon: '77.5719748', url: 'https://xudvdqopdntcgnwzkiny.supabase.co/functions/v1/send'};
-const TD_EVERY = 10; // seconds between two packets
+let tdEvery = 10; // seconds between two packets (set from the Interval box)
+function tdIntSet(v) { const n = parseFloat(v); if (Number.isFinite(n) && n >= 1 && n <= 86400) tdEvery = n; }
 const TDV = 'tdveh:'; // one row per vehicle, kept in ib_docs
 let tdVeh = [], tdSel = '', tdAdminCfg = null, tdRun = false, tdTimer = null, tdSent = 0, tdBusy = false, tdJob = null, tdPkt = '';
 let tdMsg = {t: 'Result will appear here', s: ''};
@@ -2386,6 +2387,7 @@ async function renderTD() {
     <div class="glass"><div class="stack">
       ${fld('td-imei', 'IMEI', tdJob ? tdJob.imei : '', `inputmode="numeric" maxlength="15" placeholder="15 digit IMEI" data-lock onkeydown="if (event.key === 'Enter') tdStart()"`)}
       ${fld('td-veh', 'Vehicle No', tdJob ? tdJob.veh || '' : '', `placeholder="e.g. UP79AT4176" style="text-transform:uppercase" oninput="tdVehFill(this.value)" onkeydown="if (event.key === 'Enter') tdCheckBtn()"`)}
+      ${fld('td-int', 'Interval (seconds)', tdEvery, `inputmode="decimal" placeholder="e.g. 10" data-lock oninput="tdIntSet(this.value)" onkeydown="if (event.key === 'Enter') tdStart()"`)}
       ${adm ? `<div class="two">${fld('tp-lat', 'Lat', c.lat, `inputmode="decimal" data-lock oninput="tdLatPaste(this)"`)}${fld('tp-lon', 'Lon', c.lon, `inputmode="decimal" data-lock`)}</div>
       ${fld('tp-ip', 'Server IP', c.ip, 'data-lock')}
       ${fld('tp-port', 'Port', c.port, `inputmode="numeric" data-lock`)}
@@ -2822,8 +2824,10 @@ async function tdStart() {
   if (tdRun || !cur || !can('td')) return;
   const adm = cur.role === 'admin', imei = ($('#td-imei').value || '').replace(/\s+/g, '');
   if (!/^\d{15}$/.test(imei)) { tdStatus('IMEI must be exactly 15 digits.', 'err'); return; }
-  if (!adm) await tdFreshUser();
-  const c = adm ? tdReadCfg('tp') : tdCfg();
+  const ivEl = $('#td-int'), iv = parseFloat(ivEl ? ivEl.value : tdEvery);
+  if (!Number.isFinite(iv) || iv < 1) { tdStatus('Interval must be 1 second or more.', 'err'); return; }
+  tdEvery = iv;
+  const c = adm ? tdReadCfg('tp') : tdCfg(); // use saved settings now, so the first packet goes out immediately
   if (!c.ip || !(+c.port > 0 && +c.port < 65536)) { tdStatus('Server IP / port is not set. Ask the Admin.', 'err'); return; }
   let sel = tdSel ? tdVeh.find(v => v.owner + '/' + v.id === tdSel) : null;
   if (!sel || sel.imei !== imei) sel = tdVeh.find(v => v.owner === cur.id && v.imei === imei) || tdVeh.find(v => v.imei === imei) || null;
@@ -2832,8 +2836,10 @@ async function tdStart() {
   const lat = fix(adm ? num(c.lat, TD_DEF.lat) : num(sel && sel.lat, c.lat), TD_DEF.lat), lon = fix(adm ? num(c.lon, TD_DEF.lon) : num(sel && sel.lon, c.lon), TD_DEF.lon);
   tdJob = {imei, c, adm, lat, lon, spd: TD_SPD_MIN + Math.random() * (TD_SPD_MAX - TD_SPD_MIN), hdg: 207.78, owner: sel ? sel.owner : cur.id, veh: normVeh(($('#td-veh') || {}).value)};
   tdRun = true; tdSent = 0; tdPkt = '';
-  tdUI(); tdStatus('Starting loop…', 'run');
-  tdLoop();
+  tdUI(); tdStatus('Sending first packet…', 'sending');
+  const job = tdJob;
+  if (!adm) tdFreshUser().then(() => { if (tdRun && tdJob === job) job.c = tdCfg(); }); // newest IP / port, picked up in the background
+  tdLoop(); // first packet goes out right now
 }
 function tdStop() {
   const was = tdRun;
@@ -2845,8 +2851,9 @@ async function tdLoop() {
   if (!tdRun) return;
   if (tdBusy) { tdTimer = setTimeout(tdLoop, 500); return; }
   tdBusy = true;
+  const t0 = Date.now();
   try { await tdSendOnce(); } catch (e) { console.error(e); } finally { tdBusy = false; }
-  if (tdRun) tdTimer = setTimeout(tdLoop, TD_EVERY * 1000);
+  if (tdRun) tdTimer = setTimeout(tdLoop, Math.max(0, t0 + tdEvery * 1000 - Date.now())); // exactly "Interval" seconds between two packets
 }
 async function tdSendOnce() {
   const j = tdJob; if (!j) return;
@@ -2857,15 +2864,22 @@ async function tdSendOnce() {
   let ok = false, err = '', res = {};
   try {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
-    const r = await fetch(j.c.url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ip: j.c.ip, port: +j.c.port, packet, imei: j.imei, append_crlf: false, wait_reply: true, timeout: 5}), signal: ctl.signal});
+    const r = await fetch(j.c.url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ip: j.c.ip, port: +j.c.port, packet, imei: j.imei, append_crlf: false, wait_reply: true, timeout: Math.max(1, Math.min(5, Math.floor(tdEvery)))}), signal: ctl.signal});
     clearTimeout(t);
     res = await r.json(); ok = !!(res && res.ok); err = ok ? '' : ((res && res.error) || 'Server did not accept the data');
   } catch (e) { err = e.name === 'AbortError' ? 'Server took too long' : 'Could not reach the server'; }
   const sentPos = j.lat.toFixed(7) + ', ' + j.lon.toFixed(7) + ' · ' + j.spd.toFixed(1) + ' km/h · ' + j.hdg.toFixed(1) + '°';
-  if (ok) { tdSent++; tdAdvance(j); await tdCount(j); }
-  if (!tdRun) return; // stopped while this packet was on its way
-  if (ok) tdStatus('Packet #' + tdSent + ' sent · ' + (j.adm ? sentPos + ' · ' : '') + (res.sent_bytes || 0) + ' bytes · ' + (res.latency_ms || 0) + ' ms' + (res.reply ? '\nReply: ' + res.reply : ''), 'run');
-  else tdStatus('Failed: ' + (j.adm ? err : 'the update was not sent') + ' (retrying…)', 'err');
+  const where = j.adm ? j.c.ip + ':' + j.c.port : 'server';
+  const rp = res && res.reply != null && res.reply !== '' ? (typeof res.reply === 'string' ? res.reply : JSON.stringify(res.reply)) : '';
+  const rx = res && res.reply_hex ? String(res.reply_hex) : '';
+  const replyLine = (ok || rp || rx) ? '\nResponse from ' + where + ': ' + (rp || rx ? [rp, rx ? '[hex ' + rx + ']' : ''].filter(Boolean).join(' ') : 'no reply received') : '';
+  const rawLine = j.adm && res && Object.keys(res).length ? '\nRaw: ' + JSON.stringify(res) : '';
+  if (ok) { tdSent++; tdAdvance(j); }
+  if (tdRun) { // show the response first, saving the count comes after
+    if (ok) tdStatus('Packet #' + tdSent + ' sent to ' + where + ' · ' + new Date().toLocaleTimeString() + ' · ' + (j.adm ? sentPos + ' · ' : '') + (res.sent_bytes || 0) + ' bytes · ' + (res.latency_ms || 0) + ' ms' + replyLine + rawLine, 'run');
+    else tdStatus('Failed: ' + (j.adm ? err : 'the update was not sent') + ' (retrying…)' + replyLine + rawLine, 'err');
+  }
+  if (ok) await tdCount(j);
 }
 
 /* Admin: save IP / port once, for Admin and for every user account */
