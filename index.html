@@ -2625,6 +2625,7 @@ async function tdCount(j) { // one more packet sent for this IMEI
   if (!rec) { rec = {id: uid(), owner: j.owner, imei: j.imei, vehicle: j.veh || '', pay: 'Pending', lat: j.lat, lon: j.lon, count: 0, by: cur.name || cur.username, user: cur.username, created: new Date().toISOString()}; tdVeh.push(rec); }
   if (j.veh && !rec.vehicle) rec.vehicle = j.veh;
   if (cur.role !== 'admin') { try { const q = await sb.from('ib_docs').select('data').eq('owner', rec.owner).eq('kind', TDV + rec.id).maybeSingle(); if (q.data && q.data.data && q.data.data.pay) rec.pay = q.data.data.pay; } catch (e) { /* keep */ } } // do not overwrite Admin's payment status
+  if (tdPaid(rec)) { rec.pay = 'Pending'; delete rec.updated; } // same IMEI looped again after Done / Bill Done: back to Vehicle Database as Pending, leaves Tempering Dashboard until Admin marks it Done again
   rec.count = (+rec.count || 0) + 1; rec.last = new Date().toISOString(); rec.lat = j.lat.toFixed(7); rec.lon = j.lon.toFixed(7);
   try { await tdSaveRec(rec); } catch (e) { console.error(e); toast('Packet count could not be saved: ' + errMsg(e)); }
   tdDraw();
@@ -2735,7 +2736,7 @@ const TDD_PER = 10;
 function tddGo(p) { tddPage = p; tddDevices(); }
 function tddDevices() {
   const el = $('#tdd-dev'); if (!el) return;
-  const adm = cur.role === 'admin', list = tdVeh.filter(v => tddMatch(v.imei, v.vehicle)).sort((a, b) => String(b.updated || b.last || b.created || '').localeCompare(String(a.updated || a.last || a.created || '')));
+  const adm = cur.role === 'admin', list = tdVeh.filter(v => tdPaid(v) && tddMatch(v.imei, v.vehicle)).sort((a, b) => String(b.updated || b.last || b.created || '').localeCompare(String(a.updated || a.last || a.created || '')));
   const pages = Math.max(1, Math.ceil(list.length / TDD_PER)); if (tddPage >= pages) tddPage = pages - 1; if (tddPage < 0) tddPage = 0;
   const from = tddPage * TDD_PER, part = list.slice(from, from + TDD_PER);
   const pg = list.length > TDD_PER ? `<div class="pg"><button class="pill edt" ${tddPage === 0 ? 'disabled' : ''} onclick="tddGo(${tddPage - 1})">&laquo; Previous</button><span>Page ${tddPage + 1} of ${pages} &middot; ${from + 1}-${from + part.length} of ${list.length}</span><button class="pill add" ${tddPage >= pages - 1 ? 'disabled' : ''} onclick="tddGo(${tddPage + 1})">Next &raquo;</button></div>` : '';
